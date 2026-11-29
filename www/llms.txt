@@ -1,18 +1,30 @@
 # kairn.academy
 
-> Organisme de formation et de conseil qui apporte aux équipes product & tech une méthode de développement assisté par IA (Spec-Driven Development), du Discovery à la Delivery. Conçue et portée par un CPO (Nicolas Drouet) et un CTO (Aurélien Binder-Meunier).
+> Organisme de formation et de conseil qui accompagne les équipes produit et tech (PM, designers, développeurs) dans l'usage de l'IA, sur leurs projets réels. Porté par un CPO (Nicolas Drouet) et un CTO (Aurélien Binder-Meunier).
 
-kairn.academy structure le passage de l'intention produit au code livré en production à l'aide d'agents IA, à travers une méthode en trois temps : avant la spec (analyse de marché, retours utilisateurs), la spec (prd.md → feature-spec.md → plan.md → code), et après le code (review, tests, observabilité).
+kairn.academy propose deux parcours, choisis selon la maturité de l'équipe : Adoption (des usages individuels aux pratiques d'équipe) et AI SDLC (AI Software Development Lifecycle : spécifier et livrer avec des agents IA). Chaque parcours est un point d'entrée ; les enchaîner reste facultatif.
 
-Marché : France, B2B, équipes product & engineering.
+Chaque parcours se déroule en intra sur 4 jours, une formation puis un Kickstart sur les projets réels de l'équipe (du coaching et du mentorat sur un projet réel : l'équipe applique elle-même la méthode) :
+
+- Produit (PM et designers) : 1,5 jour de formation et 2,5 jours de Kickstart.
+- Développeurs : 1 jour de formation et 3 jours de Kickstart.
+
+Prix : 7 500 € HT par équipe et par parcours, hors frais de déplacement. Remise de 15 % pour les entreprises à impact.
+
+Académie : chaque parcours comprend 3 mois d'accès à l'académie kairn.academy, offerts. C'est une communauté pour ancrer les pratiques dans le temps et apprendre des autres. L'académie ouvre le 1er janvier 2027.
+
+Marché : France, B2B, équipes produit et tech.
 
 ## Pages
 
-- [Accueil](https://kairn.academy/): présentation de la méthode Spec-Driven Development, du constat de départ (qualité qui baisse, product/engineering qui ne se comprennent plus, consommation de tokens sans valeur livrée) aux études de cas et à l'équipe fondatrice.
-- [Nos formations](https://kairn.academy/formations): détail des quatre formats — Formations initiales (modules unitaires, modules regroupés ou cohorte distancielle), Kickstart Spec Driven (3 jours d'accompagnement embarqué sur un projet réel), Atelier Transfo IA (1 journée, équipes produit et dev réunies), BBL récurrent (sessions courtes récurrentes).
-- [Cadrer votre besoin](https://kairn.academy/#rdv): formulaire de contact et prise de rendez-vous.
+- [Accueil](https://kairn.academy/): le constat, la méthode (cibler, entraîner, ancrer), les témoignages et l'équipe fondatrice.
+- [Les parcours](https://kairn.academy/parcours/): comparer et choisir entre Adoption et AI SDLC.
+- [Parcours Adoption](https://kairn.academy/parcours/adoption/): pour les équipes où l'usage de l'IA reste individuel et inégal.
+- [Parcours AI SDLC](https://kairn.academy/parcours/ai-sdlc/): pour les équipes qui ont déjà des pratiques partagées ; prérequis détaillés sur la page.
+- [Diagnostic express](https://kairn.academy/diagnostic/): 6 questions pour situer l'équipe sur 4 axes, gratuit.
+- [Simulateur OPCO](https://kairn.academy/simulateur-opco): estimation indicative de la prise en charge à partir d'un devis de formation.
+- [Cadrer votre besoin](https://kairn.academy/#rdv): formulaire de contact.
 
 ## Contact
 
 - Email: nicolas@kairn.academy
-- Financement: OPCO possible sur l'ensemble des formats.

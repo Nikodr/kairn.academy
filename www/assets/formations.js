@@ -1,4 +1,4 @@
-// Pages formations : menu mobile, barre CTA mobile, demande de contact (envoi par assets/contact.js).
+// Pages parcours et légales : menu mobile, barre CTA mobile, demande de contact (envoi par assets/contact.js), choix du public.
 (() => {
   // Menu mobile
   const btn = document.querySelector('.nav-toggle');
@@ -10,7 +10,7 @@
     document.addEventListener('click', e => { if (!e.target.closest('.top-nav')) set(false); });
   }
 
-  // Sous-menu Formations : clic, Échap et sortie du focus le referment
+  // Sous-menu Parcours : clic, Échap et sortie du focus le referment
   document.querySelectorAll('.has-sub').forEach(item => {
     const toggle = item.querySelector('.sub-toggle');
     const setSub = open => { item.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', open); };
@@ -41,7 +41,7 @@
   const form = document.getElementById('booking');
   if (!form) return;
   // Pré-remplissage de l'équipe : ?equipe= dans l'URL, sinon la page métier
-  const labels = { product: 'Product', developpeurs: 'Dev', 'les-deux': 'Product et Dev' };
+  const labels = { product: 'Produit', developpeurs: 'Dev', 'les-deux': 'Produit et Dev' };
   const param = new URLSearchParams(location.search).get('equipe');
   const team = labels[param] || labels[form.dataset.team];
   const teamField = form.querySelector('#equipe');
@@ -109,37 +109,62 @@
   });
 })();
 
-// Carrousel des modules : départ sur le module data-start, flèches, état « Modules x à y sur 8 »
-document.querySelectorAll('.mods-carousel').forEach(root => {
-  const track = root.querySelector('.mc-track');
-  const cards = [...track.children];
-  const prev = root.querySelector('.mc-prev');
-  const next = root.querySelector('.mc-next');
-  const status = root.querySelector('.mc-status');
-  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-  const update = () => {
-    const first = Math.round(track.scrollLeft / step());
-    const visible = Math.max(1, Math.round(track.clientWidth / step()));
-    const last = Math.min(cards.length, first + visible);
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-    status.textContent = visible > 1 ? `Modules ${first + 1} et ${last} sur ${cards.length}` : `Module ${first + 1} sur ${cards.length}`;
+// Choix du public (pages parcours). Sans JavaScript, les deux contenus restent affichés et les liens sont de simples ancres.
+// Avec JavaScript, les liens deviennent des onglets ; #produit et #developpeurs ouvrent le bon contenu.
+document.querySelectorAll('[data-publics]').forEach(root => {
+  const nav = root.querySelector('.publics-nav');
+  const tabs = [...nav.querySelectorAll('a')];
+  const panels = tabs.map(tab => root.querySelector(tab.getAttribute('href')));
+  const select = index => tabs.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', i === index);
+    tab.tabIndex = i === index ? 0 : -1;
+    panels[i].hidden = i !== index;
+  });
+  const indexOfHash = () => panels.findIndex(panel => '#' + panel.id === location.hash);
+
+  const list = document.createElement('div');
+  list.className = nav.className;
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', nav.getAttribute('aria-label'));
+  tabs.forEach((tab, i) => {
+    tab.id = `onglet-${panels[i].id}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+    list.append(tab);
+  });
+  nav.replaceWith(list);
+  root.querySelector('.publics').classList.add('is-tabs');
+
+  const activate = i => {
+    select(i);
+    history.replaceState(null, '', '#' + panels[i].id);
   };
-  const start = cards[(parseInt(track.dataset.start, 10) || 1) - 1];
-  const behavior = track.style.scrollBehavior;
-  track.style.scrollBehavior = 'auto';
-  track.scrollLeft = start.offsetLeft - cards[0].offsetLeft;
-  track.style.scrollBehavior = behavior;
-  // Défilement par carte, avec repli instantané si l'animation ne se lance pas
-  const go = dir => {
-    const index = Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / step()) + dir));
-    const left = Math.min(track.scrollWidth - track.clientWidth, cards[index].offsetLeft - cards[0].offsetLeft);
-    track.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    setTimeout(() => { if (Math.abs(track.scrollLeft - left) > 2) { track.style.scrollBehavior = 'auto'; track.scrollLeft = left; track.style.scrollBehavior = ''; } update(); }, 600);
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', e => { e.preventDefault(); activate(i); });
+    tab.addEventListener('keydown', e => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (e.key === ' ') { e.preventDefault(); activate(i); return; }
+      if (next === undefined) return;
+      e.preventDefault();
+      const n = (next + tabs.length) % tabs.length;
+      activate(n);
+      tabs[n].focus();
+    });
+  });
+
+  // Arrivée sur #produit ou #developpeurs : on ouvre le contenu et on montre le choix du public au-dessus.
+  const fromHash = () => {
+    const i = indexOfHash();
+    if (i < 0) return;
+    select(i);
+    root.scrollIntoView({ block: 'start', behavior: 'auto' });
   };
-  prev.addEventListener('click', () => go(-1));
-  next.addEventListener('click', () => go(1));
-  track.addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  update();
+  select(Math.max(0, indexOfHash()));
+  addEventListener('hashchange', fromHash);
+  if (indexOfHash() >= 0) {
+    if (document.readyState === 'complete') requestAnimationFrame(fromHash);
+    else addEventListener('load', () => requestAnimationFrame(fromHash), { once: true });
+  }
 });

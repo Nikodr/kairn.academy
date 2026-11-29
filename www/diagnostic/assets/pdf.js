@@ -3,7 +3,7 @@
 // avec contrôle d'intégrité. Le PDF ne contient aucune donnée personnelle : ni email, ni titre.
 
 import config from './config.js';
-import contenu from './contenu.js';
+import contenu from './contenu.js?v=20261128';
 import { ORDRE_MATURITE, lireReponses, calculerResultat, remplir, comparerPerception, compterNsp } from './calcul.js';
 import exemples from './exemples.js';
 import { expliquerEcart } from './ecart.js';
@@ -320,53 +320,41 @@ export async function creerPdf({ resultat, reponses, dateComparatif = config.DAT
     texte([{ texte: phraseComparatif, couleur: C.bone }], { y: yComparatif, largeur: 200, taille: 24, interligne: 1.3 });
   }
 
-  // ── 12 (ou 11). L'offre kairn, puis le lien vers la page contact ──
-  y = diapo(UI.pdf_titre_offre);
-  // La carte Formations, plus riche (2 tracks, financement OPCO), est plus large que les autres.
-  const ecOffre = 5;
-  const pOffre = 5;
-  const poids = UI.pdf_offres.map((o) => (o.tracks ? 1.5 : 1));
-  const unite = (L - 3 * ecOffre) / poids.reduce((a, b) => a + b, 0);
-  const TO = { nom: 12, texte: 9.5, interligne: 1.4 };
-  /** Compose une carte d'offre ; renvoie sa hauteur. Le lien de la carte exclut celui du financement. */
-  function carteOffre(o, xo, yo, lo, dessiner) {
-    const lt = lo - 2 * pOffre;
+  // ── 12 (ou 11). Les deux parcours, puis le lien vers la page contact ──
+  y = diapo(UI.pdf_titre_offre, { sousTitre: UI.pdf_offre_format, tailleSousTitre: 11 }) - 3;
+  const repere = UI.pdf_orientation[resultat.profil];
+  const ecOffre = 8;
+  const pOffre = 7;
+  const lOffre = (L - (UI.pdf_offres.length - 1) * ecOffre) / UI.pdf_offres.length;
+  /** Compose une carte de parcours ; renvoie sa hauteur. */
+  function carteOffre(o, xo, yo, dessiner) {
+    const lt = lOffre - 2 * pOffre;
     const xt = xo + pOffre;
-    let yc = yo + pOffre + 2.5;
-    yc += texte([{ texte: o.nom, gras: true, couleur: C.plum }], { x: xt, y: yc, largeur: lt, taille: TO.nom, interligne: 1.25, dessiner }) + 1.5;
-    yc += texte([{ texte: o.texte, couleur: C.plum800 }], { x: xt, y: yc, largeur: lt, taille: TO.texte, interligne: TO.interligne, dessiner });
-    for (const [nom, detail] of o.tracks ?? []) {
-      yc += 1.5;
-      if (dessiner) { doc.setFillColor(...C.orange); doc.circle(xt + 1, yc + 1.9, 0.8, 'F'); }
-      yc += texte([{ texte: nom, gras: true, couleur: C.plum }, { texte: ` : ${detail}`, couleur: C.plum800 }], { x: xt + 3.5, y: yc, largeur: lt - 3.5, taille: TO.texte, interligne: TO.interligne, dessiner });
+    let yc = yo + pOffre + 3;
+    yc += texte([{ texte: o.nom, gras: true, couleur: C.plum }], { x: xt, y: yc, largeur: lt, taille: 16, interligne: 1.2, dessiner }) + 2;
+    yc += texte([{ texte: o.promesse, gras: true, couleur: C.plum800 }], { x: xt, y: yc, largeur: lt, taille: 12, interligne: 1.35, dessiner }) + 3;
+    yc += texte([{ texte: o.pourQui, couleur: C.plum800 }], { x: xt, y: yc, largeur: lt, taille: 10.5, interligne: 1.45, dessiner }) + 4;
+    const hl = texte([{ texte: o.lien, gras: true, couleur: C.orangeInk }], { x: xt, y: yc, largeur: lt, taille: 10.5, interligne: 1.4, dessiner });
+    if (dessiner) {
+      police(10.5, true);
+      doc.setDrawColor(...C.orangeInk); doc.setLineWidth(0.25);
+      doc.line(xt, yc + hl - 0.6, xt + doc.getTextWidth(o.lien), yc + hl - 0.6);
     }
-    const yLien = yc;
-    if (o.financement) {
-      yc += 3;
-      yc += texte([{ texte: o.financement, gras: true, couleur: C.plum800 }], { x: xt, y: yc, largeur: lt, taille: TO.texte, interligne: TO.interligne, dessiner });
-      const hl = texte([{ texte: o.lien.texte, gras: true, couleur: C.orangeInk }], { x: xt, y: yc, largeur: lt, taille: TO.texte, interligne: TO.interligne, dessiner });
-      if (dessiner) {
-        police(TO.texte, true);
-        doc.setDrawColor(...C.orangeInk); doc.setLineWidth(0.25);
-        doc.line(xt, yc + hl - 0.6, xt + doc.getTextWidth(o.lien.texte), yc + hl - 0.6);
-        doc.link(xt - 1, yc - 1, lt + 2, hl + 2, { url: o.lien.url });
-      }
-      yc += hl;
-    }
-    if (dessiner) doc.link(xo, yo, lo, (o.financement ? yLien + 1 : yc) - yo, { url: o.url });
-    return yc - yo + pOffre;
+    return yc + hl - yo + pOffre;
   }
-  const hOffre = Math.max(...UI.pdf_offres.map((o, i) => carteOffre(o, 0, 0, poids[i] * unite, false)));
-  let xo = M;
+  const hOffre = Math.max(...UI.pdf_offres.map((o) => carteOffre(o, 0, 0, false)));
   UI.pdf_offres.forEach((o, i) => {
-    const lo = poids[i] * unite;
-    doc.setFillColor(...C.blanc); doc.roundedRect(xo, y, lo, hOffre, 3, 3, 'F');
-    doc.setDrawColor(...C.line); doc.setLineWidth(0.3); doc.roundedRect(xo, y, lo, hOffre, 3, 3, 'S');
-    doc.setFillColor(...C.orange); doc.rect(xo + pOffre, y + pOffre - 1, 8, 1.2, 'F');
-    carteOffre(o, xo, y, lo, true);
-    xo += lo + ecOffre;
+    const xo = M + i * (lOffre + ecOffre);
+    const sien = o.cle === repere;
+    doc.setFillColor(...(sien ? C.orangeWash : C.blanc)); doc.roundedRect(xo, y, lOffre, hOffre, 3, 3, 'F');
+    doc.setDrawColor(...(sien ? C.orange : C.line)); doc.setLineWidth(sien ? 0.6 : 0.3); doc.roundedRect(xo, y, lOffre, hOffre, 3, 3, 'S');
+    doc.setFillColor(...C.orange); doc.rect(xo + pOffre, y + pOffre - 2, 8, 1.2, 'F');
+    carteOffre(o, xo, y, true);
+    if (sien) { police(9, true); couleur(C.orangeInk); doc.text(UI.pdf_offre_repere, xo + lOffre - pOffre, y + pOffre - 2.5, { baseline: 'top', align: 'right' }); }
+    doc.link(xo, y, lOffre, hOffre, { url: o.url });
   });
-  y += hOffre + 8;
+  y += hOffre + 5;
+  y += texte([{ texte: UI.pdf_orientation_texte[repere ?? 'echange'], couleur: C.plum950 }], { y, taille: 11, interligne: 1.35 }) + 4;
   // Bouton vers la page contact, cliquable dans le PDF
   police(11, true);
   const libelleContact = `${UI.pdf_cta[resultat.profil]}  ·  ${UI.pdf_contact_lien}`;

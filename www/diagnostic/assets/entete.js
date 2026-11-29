@@ -1,4 +1,4 @@
-// Menu de l'en-tête du site (repris de formations.js) : menu mobile et sous-menu Formations.
+// Menu de l'en-tête du site (repris de formations.js) : menu mobile et sous-menu Parcours.
 (() => {
   const btn = document.querySelector('.nav-toggle');
   const menu = document.getElementById('menu');
@@ -9,7 +9,7 @@
     document.addEventListener('click', (e) => { if (!e.target.closest('.top-nav')) set(false); });
   }
 
-  // Sous-menu Formations : clic, Échap et sortie du focus le referment
+  // Sous-menu Parcours : clic, Échap et sortie du focus le referment
   document.querySelectorAll('.has-sub').forEach((item) => {
     const toggle = item.querySelector('.sub-toggle');
     const setSub = (open) => { item.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', open); };

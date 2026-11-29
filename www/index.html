@@ -6,7 +6,7 @@
 <title>kairn · Des usages IA choisis pour leur valeur, adoptés par tous</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<meta name="description" content="Nous formons devs, PM et designers ensemble, sur vos projets réels, pour que les bonnes pratiques IA deviennent celles de toute l'équipe.">
+<meta name="description" content="Deux parcours IA pour vos équipes, Adoption et AI SDLC : formation, Kickstart sur vos projets réels et 3 mois d'académie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
@@ -84,7 +84,7 @@ h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
   .nav-links .top-link { display: block; padding: 15px 0; border-bottom: 0; font-size: 17px; }
   .nav-links .top-link:hover { color: var(--orange-ink); }
 }
-/* Sous-menu Formations dans le header */
+/* Sous-menu Parcours dans le header */
 .has-sub { position: relative; }
 .sub-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-bottom: 2px solid transparent; font: 600 15px/1.15 var(--font); color: var(--plum); cursor: pointer; padding: 6px 0; }
 .has-sub.is-current .sub-toggle { border-bottom-color: var(--orange); }
@@ -172,29 +172,45 @@ section.block { padding: var(--section) 0; }
 .stance p span { color: var(--orange-ink); }
 
 /* Method: three steps on one track */
-.track { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 clamp(24px, 3vw, 48px); margin-top: clamp(48px, 7vh, 72px); }
-.step { position: relative; padding-top: 44px; display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
-.step::before { content: ""; position: absolute; top: 9px; left: 0; right: calc(-1 * clamp(24px, 3vw, 48px)); height: 3px; background: var(--plum-200); }
-.step:last-child::before { right: 0; }
-.step::after { content: ""; position: absolute; top: 0; left: 0; width: 21px; height: 21px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px var(--lilac); }
-.step .meta { font-size: 14px; font-weight: 600; color: var(--orange-ink); margin-bottom: 8px; }
-.step h3 { font-size: clamp(36px, 3.6vw, 52px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; align-items: center; align-self: start; }
-.tags li { font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px var(--line) inset; }
-.tags li.plain { background: none; box-shadow: none; padding: 6px 4px; font-weight: 500; color: var(--plum-600); }
-.step h4 { margin-top: 22px; font-size: 21px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--plum-800); }
-.step p { margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: var(--plum-600); }
-.step .btn { margin-top: 24px; align-self: start; justify-self: start; }
-.step-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; align-self: start; }
-.step-links .btn { margin-top: 0; }
-.pricing { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(24px, 3vw, 48px); margin-top: clamp(40px, 6vh, 56px); padding-top: 24px; border-top: 1px solid var(--plum-200); }
-.pricing p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--plum-600); }
-.pricing-label { font-weight: 700; color: var(--plum) !important; }
-.pricing-body { grid-column: 2 / span 2; display: grid; gap: 4px; }
-.pricing .price { font-size: 17px; color: var(--plum); }
-.pricing .price strong { font-weight: 800; }
-.pricing .price span { color: var(--orange-ink); font-weight: 600; }
-.pricing a { color: var(--plum); font-weight: 600; }
+.versions { margin-top: clamp(24px, 3.5vh, 36px); }
+.versions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.versions li { padding: 18px clamp(16px, 2.6vw, 36px); background: var(--white); text-align: center; }
+.versions li:first-child { border-radius: 18px 0 0 0; }
+.versions li:last-child { border-radius: 0 18px 0 0; }
+.versions li strong { display: block; font-size: clamp(18px, 1.7vw, 23px); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; color: var(--plum); }
+.versions li span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: var(--plum-600); }
+.versions p { margin: 4px 0 0; padding: 16px clamp(16px, 2.6vw, 36px); border-radius: 0 0 18px 18px; background: var(--plum); color: var(--bone); font-size: 17px; line-height: 1.5; text-align: center; }
+.versions p strong { margin-right: 10px; font-size: 19px; font-weight: 800; }
+.paths-choice { margin: clamp(32px, 5vh, 48px) 0 0; max-width: 46em; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.5; font-weight: 700; color: var(--plum); text-wrap: pretty; }
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 0 16px; margin-top: 20px; }
+.offer-path { display: grid; grid-row: span 7; grid-template-rows: subgrid; justify-items: start; align-content: start; padding: clamp(22px, 2.6vw, 36px); border-radius: 18px; background: var(--white); }
+.offer-path h3 { font-size: clamp(26px, 2.5vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.offer-path p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--plum-950); }
+.offer-path .offer-path-promise { margin-top: 8px; font-size: 20px; line-height: 1.35; font-weight: 700; color: var(--plum); }
+.offer-path .offer-path-for { margin-top: 14px; color: var(--plum-800); }
+.offer-path h4 { width: 100%; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 700; color: var(--orange-ink); }
+.offer-path ul { margin: 12px 0 24px; padding: 0; list-style: none; align-self: start; }
+.offer-path li { position: relative; padding-left: 20px; font-size: 17px; line-height: 1.5; color: var(--plum-800); }
+.offer-path li + li { margin-top: 10px; }
+.offer-path li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.offer-path .offer-path-result { width: 100%; padding: 14px 18px; border-radius: 12px; background: var(--lilac); }
+.offer-path-result strong { display: block; color: var(--plum); }
+.offer-path-acronym { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--plum-600); }
+.offer-path .btn { margin-top: 20px; }
+.how-title { margin-top: clamp(48px, 7vh, 72px); font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: how; }
+.how li { counter-increment: how; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(22px, 2.2vw, 30px); border-radius: 18px; background: var(--plum-950); color: var(--bone); }
+.how .how-step { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 19px; font-weight: 700; color: var(--bone); }
+.how-step::before { content: counter(how); flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--orange); color: var(--plum-950); font-weight: 800; }
+.how h4 { margin-top: 18px; font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; }
+.how p { margin: 10px 0 0; font-size: 17.5px; line-height: 1.5; color: var(--plum-200); }
+.how .how-when { margin-top: auto; padding-top: 20px; font-size: 15px; color: var(--bone); }
+.pricing-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; margin-top: 16px; padding: 22px clamp(22px, 2.2vw, 30px); border-radius: 18px; background: var(--white); }
+.pricing-total p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--plum-600); }
+.pricing-total .offer-path-price { font-size: 18px; color: var(--plum); }
+.offer-path-price strong { font-size: 32px; font-weight: 800; letter-spacing: -0.025em; white-space: nowrap; }
+.pricing-total span { color: var(--orange-ink); font-weight: 600; }
+@media (max-width: 620px) { .offer-path .btn { width: 100%; } .versions p strong { display: block; margin: 0 0 2px; } }
 .entry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(48px, 7vh, 72px); background: var(--white); border-radius: 20px; }
 .entry-col { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 3vw, 40px); }
 @media (max-width: 560px) { .entry-col { padding: 26px 22px; } }
@@ -328,12 +344,9 @@ footer nav a:hover { color: var(--bone); }
 
 /* ── Responsive ───────────────────────── */
 @media (max-width: 960px) {
-  .track { grid-template-columns: 1fr; grid-template-rows: none; gap: 48px; }
-  .step { display: flex; flex-direction: column; grid-row: auto; }
-  .step .btn { align-self: flex-start; }
-  .step::before { display: none; }
-  .pricing { grid-template-columns: 1fr; }
-  .pricing-body { grid-column: auto; }
+  .how { grid-template-columns: 1fr; }
+  .paths { grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
+  .offer-path { display: flex; flex-direction: column; align-items: flex-start; grid-row: auto; }
   .entry { grid-template-columns: 1fr; }
   .entry-col + .entry-col { border-left: 0; border-top: 1px solid var(--line); }
   .entry .btn { width: 100%; text-align: center; padding-left: 18px; padding-right: 18px; }
@@ -368,7 +381,7 @@ footer .logo img { height: 28px; }
 .booking-legal { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--plum-600); }
 .booking-legal a { color: var(--plum); font-weight: 600; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Le diagnostic express et le premier échange sont gratuits. Une session de formation coûte 3 000 € HT pour 7 h (1 jour) ou 6 000 € HT pour 14 h (2 jours), quel que soit le nombre de participants, jusqu'à 12. Les entreprises à impact bénéficient de 20 % de remise. La formation est finançable par votre OPCO selon votre éligibilité : estimez votre prise en charge avec notre simulateur OPCO (kairn.academy/simulateur-opco)."}}, {"@type": "Question", "name": "Comment se déroule une formation ?", "acceptedAnswer": {"@type": "Answer", "text": "En intra, pour votre équipe uniquement, sur 1 ou 2 jours, jusqu'à 12 participants. Les exercices partent de vos projets réels. Les formations existent pour le produit (PM et designers) et pour les développeurs ; nous adaptons les parcours à votre contexte."}}, {"@type": "Question", "name": "Une formation IA peut-elle être financée par un OPCO ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, une formation IA peut, selon la situation de l'entreprise et les critères de son OPCO, faire l'objet d'un financement. Nos formations et le Kickstart sont finançables selon votre éligibilité. Depuis octobre 2026, l'entreprise avance les frais, puis se fait rembourser par son OPCO. Vérifiez l'éligibilité du programme, les modalités de prise en charge et les délais avant inscription, et estimez votre prise en charge avec notre simulateur OPCO (kairn.academy/simulateur-opco). L'organisme de formation peut vous aider à préparer les éléments administratifs nécessaires."}}, {"@type": "Question", "name": "Comment estimer mon financement OPCO ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec notre simulateur OPCO (kairn.academy/simulateur-opco) : en deux étapes, vous retrouvez votre OPCO et le plafond qu'il peut financer pour une formation IA de 7 h ou de 14 h. Résultat immédiat, sans engagement. Il s'agit d'une estimation indicative : montants HT, sous réserve de fonds disponibles. Seul l'accord écrit de l'OPCO fixe le montant pris en charge, et le dossier doit être déposé avant le début de la formation."}}, {"@type": "Question", "name": "Qu'est-ce que l'offre \"Kickstart Spec Driven\" ?", "acceptedAnswer": {"@type": "Answer", "text": "Kickstart Spec Driven est un accompagnement embarqué de 3 jours auprès d'une équipe, pour lancer une démarche spec-driven sur un projet réel plutôt que sur un cas d'école. La méthode s'applique directement à votre code, vos specs et votre contexte, et peut se dérouler entièrement à distance."}}, {"@type": "Question", "name": "Qu'est-ce que le Dojo IA ?", "acceptedAnswer": {"@type": "Answer", "text": "Le Dojo IA est notre accompagnement dans la durée, pour garder l'élan et rester à jour : une session pratique par mois (le Kata : une démo sur un sujet précis, puis des exercices, 1 h à 1 h 30) et une veille sur les nouveautés utiles."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Le diagnostic et le premier échange sont gratuits. Chaque parcours coûte 7 500 € HT par équipe. Il comprend la formation, le Kickstart et 3 mois d'accès offerts à l'académie, qui ouvre le 1er janvier 2027. Frais de déplacement en sus. Remise de 15 % pour les entreprises à impact."}}, {"@type": "Question", "name": "Comment se déroule un parcours ?", "acceptedAnswer": {"@type": "Answer", "text": "En intra, sur 4 jours : une formation, puis un Kickstart sur vos projets réels. La répartition dépend du public : 1 + 3 jours pour les développeurs, 1,5 + 2,5 jours pour le produit."}}, {"@type": "Question", "name": "Quel parcours choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Adoption, pour transformer des usages individuels en pratiques d'équipe. AI SDLC (AI Software Development Lifecycle), pour une équipe qui a déjà ces bases et veut spécifier et livrer avec des agents. Vous entrez par l'un ou l'autre ; les enchaîner reste facultatif. Nous le vérifions ensemble."}}, {"@type": "Question", "name": "Une formation IA peut-elle être financée par un OPCO ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, une formation IA peut, selon la situation de l'entreprise et les critères de son OPCO, faire l'objet d'un financement. Depuis octobre 2026, l'entreprise avance les frais, puis se fait rembourser par son OPCO. Vérifiez l'éligibilité du programme, les modalités de prise en charge et les délais avant inscription. L'organisme de formation peut vous aider à préparer les éléments administratifs nécessaires."}}, {"@type": "Question", "name": "Comment estimer mon financement OPCO ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec notre simulateur OPCO : à partir de la durée et du prix d'une session indiqués sur votre devis de formation, vous retrouvez en deux étapes votre OPCO et le plafond qu'il peut financer. Résultat immédiat, sans engagement. Il s'agit d'une estimation indicative : montants HT, sous réserve de fonds disponibles. Seul l'accord écrit de l'OPCO fixe le montant pris en charge, et le dossier doit être déposé avant le début de la formation."}}, {"@type": "Question", "name": "Qu'est-ce que le Kickstart ?", "acceptedAnswer": {"@type": "Answer", "text": "Du coaching sur vos projets réels : votre équipe applique elle-même la méthode, et nous l'accompagnons en mentors pour la mettre sur les bons rails."}}, {"@type": "Question", "name": "Qu'est-ce que l'académie ?", "acceptedAnswer": {"@type": "Answer", "text": "Une communauté pour ancrer les pratiques dans le temps et apprendre des autres. L'académie kairn.academy ouvre le 1er janvier 2027. Chaque parcours comprend 3 mois d'accès offerts."}}]}</script>
 <style>/* En-tête fixe : toujours visible au défilement */
 html { scroll-padding-top: 88px; }
 header.top { position: sticky; top: 0; z-index: 60; }
@@ -378,22 +391,20 @@ html { overflow-x: clip; }
 </head>
 <body>
 <header class="wrap top">
-  <a class="logo" href="/"><img src="assets/logo-kairn-academy.webp" alt="kairn.academy, accueil" width="2000" height="348"></a>
+  <a class="logo" href="/"><img src="/assets/logo-kairn-academy.webp" alt="kairn.academy, accueil" width="2000" height="348"></a>
   <nav class="top-nav" aria-label="Navigation principale">
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <ul class="nav-links" id="menu">
       <li class="has-sub">
-        <button class="top-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">Formations<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <ul class="sub" id="sub-formations">
-          <li><a href="formations.html">Toutes les formations<small>Product et tech, ensemble</small></a></li>
-          <li><a href="formations-product.html">Product<small>PMs et designers</small></a></li>
-          <li><a href="formations-developpeurs.html">Développeurs<small>Équipes de développement</small></a></li>
+        <button class="top-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-parcours">Parcours<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="sub" id="sub-parcours">
+          <li><a href="/parcours/">Comparer<small>Les deux parcours côte à côte</small></a></li>
+          <li><a href="/parcours/adoption/">Adoption<small>Des usages individuels aux pratiques d'équipe</small></a></li>
+          <li><a href="/parcours/ai-sdlc/">AI SDLC<small>Spécifier et livrer avec des agents IA</small></a></li>
         </ul>
       </li>
-      <li><a class="top-link" href="formations-kickstart.html">Kickstart</a></li>
-      <li><a class="top-link" href="dojo-ia.html">Dojo IA</a></li>
-      <li><a class="top-link" href="/diagnostic">Diagnostic</a></li>
-      <li><a class="top-link" href="simulateur-opco.html">Simulateur OPCO</a></li>
+      <li><a class="top-link" href="/diagnostic/">Diagnostic</a></li>
+      <li><a class="top-link" href="/simulateur-opco">Simulateur OPCO</a></li>
     </ul>
     <a class="top-cta" href="#rdv">Cadrer mon besoin</a>
   </nav>
@@ -414,7 +425,7 @@ html { overflow-x: clip; }
             <span class="micro">30min - devis sous 48h</span>
           </div>
           <div class="cta">
-            <a class="btn btn-ghost" href="diagnostic/">Diagnostiquer mon équipe</a>
+            <a class="btn btn-ghost" href="/diagnostic/">Diagnostiquer mon équipe</a>
             <span class="micro">3 min, gratuit, résultat immédiat.</span>
           </div>
         </div>
@@ -485,47 +496,75 @@ html { overflow-x: clip; }
   <!-- Méthode -->
   <section class="block bg-lilac" id="methode" aria-labelledby="mt">
     <div class="wrap">
-      <h2 class="h2" id="mt">Cibler, entraîner, ancrer.<br>Vous commencez où vous en êtes.</h2>
-      <p class="intro">Partir du terrain, choisir pour la valeur, tester petit, déployer ce qui fonctionne.</p>
-      <ol class="track" style="list-style:none;padding:0;margin-bottom:0">
-        <li class="step">
-          <span class="meta">État des lieux</span>
-          <h3>Cibler</h3>
-          <ul class="tags"><li>Diagnostic express</li></ul>
-          <h4>Savoir où en est votre équipe.</h4>
-          <p>Gratuit. Le diagnostic situe votre équipe sur 4 axes : qui utilise l'IA, ce qui est partagé, ce qui a changé dans votre façon de travailler, le contrôle de ce que produit l'IA. Vous savez par où commencer.</p>
-          <a class="btn btn-ghost btn-sm" href="/diagnostic">Faire le diagnostic</a>
+      <h2 class="h2" id="mt">Deux parcours pour votre équipe</h2>
+      <p class="intro">Chaque parcours a une version pour l'équipe produit et une pour l'équipe développeurs.</p>
+      <div class="versions">
+        <ul>
+          <li><strong>Équipe produit</strong><span>PM et designers</span></li>
+          <li><strong>Équipe développeurs</strong><span>Développeurs et lead devs</span></li>
+        </ul>
+        <p><strong>Une démarche commune</strong> Les contenus s'adaptent à chaque métier et restent cohérents d'une équipe à l'autre.</p>
+      </div>
+      <p class="paths-choice">Choisissez le parcours selon ce que votre équipe fait déjà avec l'IA. Vous entrez par l'un ou l'autre ; les enchaîner reste facultatif.</p>
+      <div class="paths">
+        <article class="offer-path">
+          <h3>Parcours Adoption</h3>
+          <p class="offer-path-promise">Des usages individuels aux pratiques d'équipe.</p>
+          <p class="offer-path-for"><strong>Pour qui :</strong> chacun utilise l'IA dans son coin, avec des résultats inégaux.</p>
+          <h4>Ce qu'on y apprend</h4>
+          <ul>
+            <li>Les bons réflexes : ce que l'IA sait faire, ses limites, ce qu'on ne lui confie pas</li>
+            <li>Un contexte et des règles communs, que toute l'équipe réutilise</li>
+            <li>Les skills : transformer un geste répété en outil d'équipe, relié à vos outils</li>
+            <li>Les garde-fous : vérifier les réponses, protéger les données, maîtriser coût et impact</li>
+          </ul>
+          <p class="offer-path-result"><strong>À la fin</strong> Un contexte et des règles partagés, et un skill appliqué à une tâche réelle.</p>
+          <a class="btn btn-ghost btn-sm" href="/parcours/adoption/">Voir le parcours Adoption</a>
+        </article>
+        <article class="offer-path">
+          <h3>Parcours AI SDLC</h3>
+          <p class="offer-path-promise">Spécifier et livrer avec des agents IA. <span class="offer-path-acronym">AI SDLC : <span lang="en">AI Software Development Lifecycle</span></span></p>
+          <p class="offer-path-for"><strong>Pour qui :</strong> l'équipe utilise déjà l'IA régulièrement, avec un contexte et des règles partagés.</p>
+          <h4>Ce qu'on y apprend</h4>
+          <ul>
+            <li>Cadrer le besoin dans un artefact intent.md, en se faisant challenger par l'IA</li>
+            <li>Prototyper avec l'IA pour tester l'idée</li>
+            <li>Écrire une spec avec cas nominaux et cas limites, claire pour l'équipe comme pour les agents</li>
+            <li>Passer de la spec au plan, puis au code avec des agents</li>
+            <li>Orchestrer les agents, tester et relire ce qu'ils produisent</li>
+          </ul>
+          <p class="offer-path-result"><strong>À la fin</strong> Une fonctionnalité de votre backlog travaillée à partir d'une spec.</p>
+          <a class="btn btn-ghost btn-sm" href="/parcours/ai-sdlc/">Voir le parcours AI SDLC</a>
+        </article>
+      </div>
+
+      <h3 class="how-title">Les deux suivent les mêmes trois étapes</h3>
+      <ol class="how">
+        <li>
+          <p class="how-step">Formation</p>
+          <h4>On forme</h4>
+          <p>Toute l'équipe apprend la même méthode, avec des exercices tirés de vos projets réels.</p>
         </li>
-        <li class="step">
-          <span class="meta">Projet réel</span>
-          <h3>Entraîner</h3>
-          <ul class="tags"><li>Formations</li><li>Kickstart</li><li>Atelier Transfo IA</li></ul>
-          <h4>Faire monter toute l'équipe d'un cran, sur un harness commun.</h4>
-          <p>Le harness, c'est ce que l'équipe construit ensemble autour de l'IA : son contexte, ses règles, ses skills et ses garde-fous. Vos équipes expérimentent ensemble, adoptent ce qui fonctionne, et ceux qui hésitaient rejoignent le groupe.</p>
-          <div class="step-links">
-            <a class="btn btn-ghost btn-sm" href="formations.html">Voir les formations</a>
-            <a class="btn btn-ghost btn-sm" href="formations-kickstart.html">Voir le Kickstart</a>
-          </div>
+        <li>
+          <p class="how-step">Kickstart</p>
+          <h4>On coache, votre équipe fait</h4>
+          <p>Sur vos projets, elle applique elle-même la méthode. En mentors à ses côtés, on la guide pour la mettre sur les bons rails.</p>
         </li>
-        <li class="step">
-          <span class="meta">Récurrent</span>
-          <h3>Ancrer</h3>
-          <ul class="tags"><li>Dojo IA</li><li class="plain">Kata, veille</li></ul>
-          <h4>Garder l'élan et rester à jour.</h4>
-          <p>Un accompagnement léger, dans la durée, pour soutenir la dynamique et suivre une IA qui évolue très vite.</p>
-          <a class="btn btn-ghost btn-sm" href="dojo-ia.html">Découvrir le Dojo IA</a>
+        <li>
+          <p class="how-step">Académie</p>
+          <h4>On crée une communauté</h4>
+          <p>Pour ancrer les pratiques dans le temps et apprendre des autres.</p>
+          <p class="how-when">3 mois d'accès offerts, ouverture le 1er janvier 2027</p>
         </li>
       </ol>
-      <div class="pricing">
-        <p class="pricing-label">Tarif et financement</p>
-        <div class="pricing-body">
-          <p class="price"><strong>3 000 € HT</strong> la session de 7 h, <strong>6 000 € HT</strong> la session de 14 h (2 jours), jusqu'à 12 participants. <span>−20 % pour les entreprises à impact.</span></p>
-          <p>Formations et Kickstart finançables par votre OPCO, selon éligibilité. <a href="simulateur-opco.html">Estimer votre prise en charge</a></p>
-        </div>
+
+      <div class="pricing-total">
+        <p class="offer-path-price"><strong>7&nbsp;500&nbsp;€&nbsp;HT</strong> par équipe : équipe produit ou équipe développeurs</p>
+        <p>Même prix pour Adoption et AI SDLC : 4 jours de formation et de Kickstart, plus 3 mois d'accès offerts à l'académie. Hors frais de déplacement.<br><span>−15&nbsp;% pour les entreprises à impact.</span></p>
       </div>
       <div class="entry">
         <div class="entry-col">
-          <h3>Vous savez qui former ?</h3>
+          <h3>Un doute sur le bon parcours ?</h3>
           <p>Échangez 30 min avec un fondateur pour cadrer votre besoin.</p>
           <a class="btn btn-primary" href="#rdv">Réserver un échange
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -533,8 +572,8 @@ html { overflow-x: clip; }
         </div>
         <div class="entry-col">
           <h3>Combien votre OPCO peut-il financer ?</h3>
-          <p>Estimez votre prise en charge en deux étapes, sans engagement.</p>
-          <a class="btn btn-ghost" href="simulateur-opco.html">Simuler mon financement OPCO</a>
+          <p>À partir de votre devis de formation, estimez votre prise en charge en deux étapes, sans engagement.</p>
+          <a class="btn btn-ghost" href="/simulateur-opco">Simuler mon financement OPCO</a>
         </div>
       </div>
     </div>
@@ -629,7 +668,7 @@ html { overflow-x: clip; }
             <dt>Ce que vous faites</dt><dd>vous répondez à 6 questions sur votre équipe, en 3 min.</dd>
             <dt>Ce que vous obtenez</dt><dd>un résultat immédiat : le profil de votre équipe, ses notes sur 4 axes et 3 questions à vous poser.</dd>
           </dl>
-          <a class="btn btn-primary" href="/diagnostic">Diagnostiquer mon équipe</a>
+          <a class="btn btn-primary" href="/diagnostic/">Diagnostiquer mon équipe</a>
         </article>
         <!-- Diagnostic d'équipe masqué tant que la FS-3 n'est pas livrée (décision du 16/10). À réactiver ensuite :
         <article class="offer">
@@ -685,12 +724,13 @@ html { overflow-x: clip; }
     <div class="wrap faq">
       <h2 class="h2" id="fq">FAQ sur la formation IA</h2>
       <div class="faq-list">
-        <details><summary>Combien ça coûte ?</summary><p>Le diagnostic express et le premier échange sont gratuits. Une session de formation coûte 3 000 € HT pour 7 h (1 jour) ou 6 000 € HT pour 14 h (2 jours), quel que soit le nombre de participants, jusqu'à 12. Les entreprises à impact bénéficient de 20 % de remise. La formation est finançable par votre OPCO selon votre éligibilité : estimez votre prise en charge avec notre <a href="simulateur-opco.html">simulateur OPCO</a>.</p></details>
-        <details><summary>Comment se déroule une formation ?</summary><p>En intra, pour votre équipe uniquement, sur 1 ou 2 jours, jusqu'à 12 participants. Les exercices partent de vos projets réels. Les formations existent pour le produit (PM et designers) et pour les développeurs ; nous adaptons les parcours à votre contexte.</p></details>
-        <details><summary>Une formation IA peut-elle être financée par un OPCO ?</summary><p>Oui, une formation IA peut, selon la situation de l'entreprise et les critères de son OPCO, faire l'objet d'un financement. Nos formations et le Kickstart sont finançables selon votre éligibilité. Depuis octobre 2026, l'entreprise avance les frais, puis se fait rembourser par son OPCO. Vérifiez l'éligibilité du programme, les modalités de prise en charge et les délais avant inscription, et estimez votre prise en charge avec notre <a href="simulateur-opco.html">simulateur OPCO</a>. L'organisme de formation peut vous aider à préparer les éléments administratifs nécessaires.</p></details>
-        <details><summary>Comment estimer mon financement OPCO ?</summary><p>Avec notre <a href="simulateur-opco.html">simulateur OPCO</a> : en deux étapes, vous retrouvez votre OPCO et le plafond qu'il peut financer pour une formation IA de 7 h ou de 14 h. Résultat immédiat, sans engagement. Il s'agit d'une estimation indicative : montants HT, sous réserve de fonds disponibles. Seul l'accord écrit de l'OPCO fixe le montant pris en charge, et le dossier doit être déposé avant le début de la formation.</p></details>
-        <details><summary>Qu'est-ce que l'offre "Kickstart Spec Driven" ?</summary><p>Kickstart Spec Driven est un accompagnement embarqué de 3 jours auprès d'une équipe, pour lancer une démarche spec-driven sur un projet réel plutôt que sur un cas d'école. La méthode s'applique directement à votre code, vos specs et votre contexte, et peut se dérouler entièrement à distance.</p></details>
-        <details><summary>Qu'est-ce que le Dojo IA ?</summary><p>Le Dojo IA est notre accompagnement dans la durée, pour garder l'élan et rester à jour : une session pratique par mois (le Kata : une démo sur un sujet précis, puis des exercices, 1 h à 1 h 30) et une veille sur les nouveautés utiles.</p></details>
+        <details><summary>Combien ça coûte ?</summary><p>Le diagnostic et le premier échange sont gratuits. Chaque parcours coûte 7 500 € HT par équipe. Il comprend la formation, le Kickstart et 3 mois d'accès offerts à l'académie, qui ouvre le 1er janvier 2027. Frais de déplacement en sus. Remise de 15 % pour les entreprises à impact.</p></details>
+        <details><summary>Comment se déroule un parcours ?</summary><p>En intra, sur 4 jours : une formation, puis un Kickstart sur vos projets réels. La répartition dépend du public : 1 + 3 jours pour les développeurs, 1,5 + 2,5 jours pour le produit.</p></details>
+        <details><summary>Quel parcours choisir ?</summary><p>Adoption, pour transformer des usages individuels en pratiques d'équipe. AI SDLC (AI Software Development Lifecycle), pour une équipe qui a déjà ces bases et veut spécifier et livrer avec des agents. Vous entrez par l'un ou l'autre ; les enchaîner reste facultatif. Nous le vérifions ensemble.</p></details>
+        <details><summary>Une formation IA peut-elle être financée par un OPCO ?</summary><p>Oui, une formation IA peut, selon la situation de l'entreprise et les critères de son OPCO, faire l'objet d'un financement. Depuis octobre 2026, l'entreprise avance les frais, puis se fait rembourser par son OPCO. Vérifiez l'éligibilité du programme, les modalités de prise en charge et les délais avant inscription. L'organisme de formation peut vous aider à préparer les éléments administratifs nécessaires.</p></details>
+        <details><summary>Comment estimer mon financement OPCO ?</summary><p>Avec notre <a href="/simulateur-opco">simulateur OPCO</a> : à partir de la durée et du prix d'une session indiqués sur votre devis de formation, vous retrouvez en deux étapes votre OPCO et le plafond qu'il peut financer. Résultat immédiat, sans engagement. Il s'agit d'une estimation indicative : montants HT, sous réserve de fonds disponibles. Seul l'accord écrit de l'OPCO fixe le montant pris en charge, et le dossier doit être déposé avant le début de la formation.</p></details>
+        <details><summary>Qu'est-ce que le Kickstart ?</summary><p>Du coaching sur vos projets réels : votre équipe applique elle-même la méthode, et nous l'accompagnons en mentors pour la mettre sur les bons rails.</p></details>
+        <details><summary>Qu'est-ce que l'académie ?</summary><p>Une communauté pour ancrer les pratiques dans le temps et apprendre des autres. L'académie kairn.academy ouvre le 1er janvier 2027. Chaque parcours comprend 3 mois d'accès offerts.</p></details>
       </div>
     </div>
   </section>
@@ -702,11 +742,11 @@ html { overflow-x: clip; }
         <h2 id="cadrer">Cadrons le besoin <span class="accent">de votre équipe.</span></h2>
         <ol class="rdv-steps">
           <li>Où en est votre équipe avec l'IA, et ce que vous voulez changer.</li>
-          <li>Le bon point de départ : formation, Kickstart ou Dojo IA.</li>
-          <li>Le format, le prix et la piste de financement OPCO.</li>
+          <li>Le parcours adapté : Adoption ou AI SDLC.</li>
+          <li>Le calendrier, le devis et la question du financement.</li>
         </ol>
         <p class="rdv-after"><strong>Sous 48 h, vous recevez la proposition et le devis</strong>, rédigés pour être transmis tels quels à votre direction.</p>
-        <p class="rdv-exit">Pas encore sûr du besoin ? <a href="diagnostic/">Faites le diagnostic express de votre équipe en 3&nbsp;min.</a></p>
+        <p class="rdv-exit">Pas encore sûr du besoin ? <a href="/diagnostic/">Faites le diagnostic express de votre équipe en 3&nbsp;min.</a></p>
       </div>
       <!-- Demande de contact : envoyée au formulaire Brevo « Demandes de contact (site) » par assets/contact.js -->
       <form class="booking" id="booking" data-source="Accueil" novalidate>
@@ -729,13 +769,13 @@ html { overflow-x: clip; }
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="/"><img src="assets/logo-kairn-academy-blanc.webp" alt="kairn.academy, accueil" width="2000" height="293"></a>
+    <a class="logo" href="/"><img src="/assets/logo-kairn-academy-blanc.webp" alt="kairn.academy, accueil" width="2000" height="293"></a>
     <nav aria-label="Pied de page">
       <ul>
-        <li><a href="formations.html">Formations</a></li>
-        <li><a href="formations-kickstart.html">Kickstart</a></li>
-        <li><a href="/diagnostic">Diagnostic</a></li>
-        <li><a href="simulateur-opco.html">Simulateur OPCO</a></li>
+        <li><a href="/parcours/adoption/">Parcours Adoption</a></li>
+        <li><a href="/parcours/ai-sdlc/">Parcours AI SDLC</a></li>
+        <li><a href="/diagnostic/">Diagnostic</a></li>
+        <li><a href="/simulateur-opco">Simulateur OPCO</a></li>
         <li><a href="#rdv">Échanger avec nous</a></li>
         <li><a href="https://www.linkedin.com/company/kairn-academy" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="/mentions-legales">Mentions légales</a></li>
@@ -784,7 +824,7 @@ html { overflow-x: clip; }
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { set(false); btn.focus(); } });
   document.addEventListener('click', e => { if (!e.target.closest('.top-nav')) set(false); });
-  // Sous-menu Formations : clic, Échap et sortie du focus le referment
+  // Sous-menu Parcours : clic, Échap et sortie du focus le referment
   document.querySelectorAll('.has-sub').forEach(item => {
     const toggle = item.querySelector('.sub-toggle');
     const setSub = open => { item.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', open); };

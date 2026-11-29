@@ -3,7 +3,7 @@
 // Progression gardée dans le stockage de session ; à la fin, une ligne anonyme part vers la Google Sheet
 // et les réponses passent à la page résultat par le stockage de session.
 
-import contenu from './contenu.js';
+import contenu from './contenu.js?v=20261128';
 import { lireReponses, calculerResultat, remplir } from './calcul.js';
 import { etapes, melanger, estRepondue, versParams } from './questionnaire-logique.js';
 import { initialiserMesure, suivre, sourceDe } from './mesure.js';

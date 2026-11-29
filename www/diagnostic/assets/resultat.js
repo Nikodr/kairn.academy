@@ -2,13 +2,13 @@
 // Ordre : lecture des réponses, nettoyage de l'URL, calcul, affichage, mesure, formulaire.
 
 import config from './config.js';
-import contenu from './contenu.js';
+import contenu from './contenu.js?v=20261128';
 import exemples from './exemples.js';
 import { CONTRAT, TAILLES_EQUIPE, lireReponses, calculerResultat, comparerPerception, remplir, compterNsp } from './calcul.js';
 import { expliquerEcart } from './ecart.js';
 import { initialiserMesure, suivre, sourceDe } from './mesure.js';
 import { champsBrevo, envoyerBrevo } from './brevo.js';
-import { creerPdf } from './pdf.js';
+import { creerPdf } from './pdf.js?v=20261128';
 import { envoyerSheet } from './sheet.js';
 import { session } from './stockage.js';
 

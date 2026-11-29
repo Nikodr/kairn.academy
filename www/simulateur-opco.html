@@ -6,7 +6,7 @@
 <title>Simulateur de prise en charge OPCO · kairn</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<meta name="description" content="Estimez en deux étapes le plafond de financement que votre OPCO peut prendre en charge pour une formation IA de 7 h ou de 14 h.">
+<meta name="description" content="Estimez en deux étapes le plafond de financement que votre OPCO peut prendre en charge pour une formation IA, à partir de votre devis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
@@ -341,6 +341,28 @@ footer .logo img { height: 28px; }
 </style>
 <style>/* En-tête fixe : toujours visible au défilement */
 html { scroll-padding-top: 88px; }
+.sub-toggle { line-height: 1.15; }
+/* Sous-menu Parcours dans le header */
+.has-sub { position: relative; }
+.sub-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-bottom: 2px solid transparent; font: 600 15px/1.15 var(--font); color: var(--plum); cursor: pointer; padding: 6px 0; }
+.has-sub.is-current .sub-toggle { border-bottom-color: var(--orange); }
+.sub-toggle svg { margin-left: 6px; transition: transform .2s ease; }
+.sub-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sub { display: none; position: absolute; z-index: 25; top: calc(100% + 12px); left: -16px; min-width: 270px; list-style: none; margin: 0; padding: 8px; background: var(--white); border-radius: 16px; box-shadow: 0 1px 0 var(--line), 0 24px 48px -24px rgba(36, 2, 30, .35); }
+.sub::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.has-sub.is-open .sub { display: block; }
+.sub a { display: block; padding: 11px 14px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; color: var(--plum); transition: background .2s; }
+.sub a:hover, .sub a[aria-current="page"] { background: var(--lilac); }
+.sub small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--plum-600); }
+@media (min-width: 1081px) and (hover: hover) { .has-sub:hover .sub { display: block; } }
+@media (max-width: 1080px) {
+  .nav-links .sub-toggle { display: flex; width: 100%; justify-content: space-between; text-align: left; padding: 15px 0; border-bottom: 0; font-size: 17px; }
+  .has-sub.is-current .sub-toggle { border-bottom: 0; }
+  .sub { position: static; min-width: 0; padding: 0 0 10px; box-shadow: none; border-radius: 0; }
+  .sub::before { display: none; }
+  .sub a { padding: 10px 12px; }
+}
+
 header.top { position: sticky; top: 0; z-index: 60; }
 header.top::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--ground, #FBF7FA); border-bottom: 1px solid rgba(36, 2, 30, .08); }
 html { overflow-x: clip; }
@@ -348,15 +370,20 @@ html { overflow-x: clip; }
 </head>
 <body>
 <header class="wrap top">
-  <a class="logo" href="/"><img src="assets/logo-kairn-academy.webp" alt="kairn.academy, accueil" width="2000" height="348"></a>
+  <a class="logo" href="/"><img src="/assets/logo-kairn-academy.webp" alt="kairn.academy, accueil" width="2000" height="348"></a>
   <nav class="top-nav" aria-label="Navigation principale">
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <ul class="nav-links" id="menu">
-      <li><a class="top-link" href="/formations">Formations</a></li>
-      <li><a class="top-link" href="/formations-kickstart">Kickstart</a></li>
-      <li><a class="top-link" href="dojo-ia.html">Dojo IA</a></li>
-      <li><a class="top-link" href="/diagnostic">Diagnostic</a></li>
-      <li><a class="top-link" href="simulateur-opco.html" aria-current="page">Simulateur OPCO</a></li>
+      <li class="has-sub">
+        <button class="top-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-parcours">Parcours<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="sub" id="sub-parcours">
+          <li><a href="/parcours/">Comparer<small>Les deux parcours côte à côte</small></a></li>
+          <li><a href="/parcours/adoption/">Adoption<small>Des usages individuels aux pratiques d'équipe</small></a></li>
+          <li><a href="/parcours/ai-sdlc/">AI SDLC<small>Spécifier et livrer avec des agents IA</small></a></li>
+        </ul>
+      </li>
+      <li><a class="top-link" href="/diagnostic/">Diagnostic</a></li>
+      <li><a class="top-link" href="/simulateur-opco" aria-current="page">Simulateur OPCO</a></li>
     </ul>
     <a class="top-cta" href="/#rdv">Cadrer mon besoin</a>
   </nav>
@@ -365,7 +392,7 @@ html { overflow-x: clip; }
 <main>
   <section class="wrap intro-block" aria-labelledby="titre">
     <h1 id="titre">Simulateur de prise en charge <span class="mark">OPCO</span></h1>
-    <p class="intro-lead">Découvrez en deux étapes le plafond que votre OPCO peut financer pour une formation IA de 7 h ou de 14 h.</p>
+    <p class="intro-lead">À partir de votre devis de formation IA, découvrez en deux étapes le plafond que votre OPCO peut financer.</p>
     <ul class="facts"><li>2 étapes</li><li>Résultat immédiat</li><li>Sans engagement</li></ul>
   </section>
 
@@ -487,41 +514,20 @@ html { overflow-x: clip; }
             <p class="opco-error" data-error="siren" hidden></p>
           </div>
 
-          <fieldset class="opco-offer opco-field--wide">
-            <legend class="opco-label">Quelle formation voulez-vous financer ?</legend>
-            <p class="opco-hint">Estimez le financement OPCO de nos formations de 7 h et 14 h, ou partez du devis que vous avez reçu.</p>
-            <div class="opco-offer__options">
-              <label class="opco-choice">
-                <input type="radio" name="opco-offer" value="catalog" data-offer checked />
-                <span>
-                  <span class="opco-choice__title">Formation catalogue</span>
-                  <span class="opco-choice__text">Prix par session, 12 personnes max</span>
-                  <span class="opco-choice__text"><strong>7 h</strong> · 3 000 € HT / session</span>
-                  <span class="opco-choice__text"><strong>14 h</strong> · 6 000 € HT / session</span>
-                </span>
-              </label>
-              <label class="opco-choice">
-                <input type="radio" name="opco-offer" value="quote" data-offer />
-                <span>
-                  <span class="opco-choice__title">Devis fourni</span>
-                  <span class="opco-choice__text">Saisissez la durée et le prix HT d'une session de votre devis.</span>
-                </span>
-              </label>
-            </div>
-          </fieldset>
+          <p class="opco-hint opco-field--wide">Partez du devis de formation que vous avez reçu : indiquez la durée et le prix HT d'une session.</p>
 
-          <div class="opco-field" data-quote-field hidden>
+          <div class="opco-field">
             <label for="opco-quote" class="opco-label">Montant de votre devis (HT) par session</label>
             <div class="opco-suffix">
-              <input id="opco-quote" class="opco-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 4800" data-field="quote" />
+              <input id="opco-quote" class="opco-input" type="text" inputmode="decimal" autocomplete="off" data-field="quote" />
               <span aria-hidden="true">€</span>
             </div>
             <p class="opco-error" data-error="quote" hidden></p>
           </div>
 
-          <div class="opco-field" data-quote-field hidden>
+          <div class="opco-field">
             <label for="opco-quote-hours" class="opco-label">Nombre d'heures par session du devis</label>
-            <input id="opco-quote-hours" class="opco-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex. 14" data-field="quoteHours" />
+            <input id="opco-quote-hours" class="opco-input" type="text" inputmode="decimal" autocomplete="off" data-field="quoteHours" />
             <p class="opco-error" data-error="quoteHours" hidden></p>
           </div>
         </div>
@@ -628,13 +634,13 @@ html { overflow-x: clip; }
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="/"><img src="assets/logo-kairn-academy-blanc.webp" alt="kairn.academy, accueil" width="2000" height="293"></a>
+    <a class="logo" href="/"><img src="/assets/logo-kairn-academy-blanc.webp" alt="kairn.academy, accueil" width="2000" height="293"></a>
     <nav aria-label="Pied de page">
       <ul>
-        <li><a href="/formations">Formations</a></li>
-        <li><a href="/formations-kickstart">Kickstart</a></li>
-        <li><a href="/diagnostic">Diagnostic</a></li>
-        <li><a href="simulateur-opco.html" aria-current="page">Simulateur OPCO</a></li>
+        <li><a href="/parcours/adoption/">Parcours Adoption</a></li>
+        <li><a href="/parcours/ai-sdlc/">Parcours AI SDLC</a></li>
+        <li><a href="/diagnostic/">Diagnostic</a></li>
+        <li><a href="/simulateur-opco" aria-current="page">Simulateur OPCO</a></li>
         <li><a href="/#rdv">Échanger avec nous</a></li>
         <li><a href="https://www.linkedin.com/company/kairn-academy" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="/mentions-legales">Mentions légales</a></li>
@@ -643,16 +649,7 @@ html { overflow-x: clip; }
     </nav>
   </div>
 </footer>
-<script src="assets/opco-simulator.js?v=20261027b" defer></script>
-<script>
-(() => {
-  const btn = document.querySelector('.nav-toggle');
-  const menu = document.getElementById('menu');
-  const set = open => { btn.setAttribute('aria-expanded', open); menu.classList.toggle('is-open', open); };
-  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { set(false); btn.focus(); } });
-  document.addEventListener('click', e => { if (!e.target.closest('.top-nav')) set(false); });
-})();
-</script>
+<script src="/assets/opco-simulator.js?v=20261128" defer></script>
+<script src="/diagnostic/assets/entete.js?v=20261128"></script>
 </body>
 </html>

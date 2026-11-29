@@ -322,17 +322,33 @@ export default {
     // Dernière diapositive (ajout du 17/10, textes de Nicolas) : comparatif annoncé, offre kairn, lien vers la page contact.
     pdf_suite_comparatif: "Vous recevrez le {date} un comparatif anonymisé pour vous situer par rapport à d'autres entreprises.",
     pdf_titre_offre: 'Aller plus loin avec kairn.academy',
+    // Les deux parcours, toujours montrés ensemble.
     pdf_offres: [
       {
-        nom: 'Formations IA', texte: 'Pour les équipes product et tech, sur vos projets réels.', url: 'https://kairn.academy/formations',
-        tracks: [['Track développement', 'pour les développeurs'], ['Track produit', 'pour les PM et les designers']],
-        financement: 'Finançables par votre OPCO, selon éligibilité.',
-        lien: { texte: 'Simuler mon financement OPCO', url: 'https://kairn.academy/simulateur-opco' },
+        cle: 'adoption', nom: 'Parcours Adoption', promesse: 'Des usages individuels aux pratiques d’équipe.',
+        pourQui: 'Pour les équipes où l’usage de l’IA reste individuel et inégal d’une personne à l’autre.',
+        url: 'https://kairn.academy/parcours/adoption/', lien: 'Voir le parcours Adoption',
       },
-      { nom: 'Kickstart Spec Driven', texte: "2 ou 3 jours aux côtés de votre PM ou de votre tech lead, sur une feature réelle de votre backlog, avec des skills et des agents faits pour votre équipe.", url: 'https://kairn.academy/formations-kickstart' },
-      { nom: 'Dojo IA', texte: "Un Kata par mois (1\u00A0h à 1\u00A0h\u00A030), réservé à votre équipe, sur un sujet précis et opérationnel : une démo, des exercices, et une veille sur les nouveautés utiles.", url: 'https://kairn.academy/dojo-ia' },
-      { nom: 'Accompagnement transformation IA', texte: "Pour repenser ensemble l'organisation IA de votre équipe.", url: 'https://kairn.academy/cadrer' },
+      {
+        cle: 'ai-sdlc', nom: 'Parcours AI SDLC', promesse: 'Spécifier et livrer avec des agents IA.',
+        pourQui: 'AI SDLC (AI Software Development Lifecycle). Prérequis : usage régulier de l’IA, contexte et règles partagés. Les prérequis propres au produit et aux développeurs sont sur la page du parcours.',
+        url: 'https://kairn.academy/parcours/ai-sdlc/', lien: 'Voir le parcours AI SDLC',
+      },
     ],
+    pdf_offre_format: '4 jours en intra (formation, Kickstart) et 3 mois offerts à l’académie, notre communauté, qui ouvre le 1er janvier 2027.',
+    pdf_offre_repere: 'Pour votre profil',
+    // Parcours repéré selon le profil ; un profil absent de cette table est orienté vers un échange.
+    pdf_orientation: {
+      'au-depart': 'adoption',
+      'champions-isoles': 'adoption',
+      'chacun-sa-methode': 'adoption',
+      acceleres: 'ai-sdlc',
+    },
+    pdf_orientation_texte: {
+      adoption: 'D’après votre profil, commencez par regarder le parcours Adoption. Le profil ne vaut pas validation des prérequis : nous le vérifions ensemble.',
+      'ai-sdlc': 'D’après votre profil, regardez le parcours AI SDLC, sous réserve de ses prérequis. Le profil ne vaut pas leur validation : nous le vérifions ensemble.',
+      echange: 'Pour votre profil, le mieux est d’en parler : nous choisirons ensemble le bon point de départ.',
+    },
     // CTA de la dernière diapositive, selon le profil (17/10). Lien inchangé : kairn.academy/cadrer.
     pdf_cta: {
       'au-depart': 'Lancer l\'IA dans votre équipe : 30 min pour en parler',

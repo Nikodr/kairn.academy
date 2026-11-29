@@ -74,7 +74,7 @@ p { text-wrap: pretty; }
 @media (max-width: 1080px) { .nav-toggle { order: 2; } }
 @media (max-width: 420px) { .top-cta { font-size: 14px; padding: 0 14px; } .top-nav { gap: 2px; } }
 
-/* Sous-menu Formations (repris de formations.css) */
+/* Sous-menu Parcours (repris de formations.css) */
 .has-sub { position: relative; }
 .sub-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-bottom: 2px solid transparent; font: 600 15px/1.15 var(--font); color: var(--plum); cursor: pointer; padding: 6px 0; }
 .sub-toggle svg { margin-left: 6px; transition: transform .2s ease; }
