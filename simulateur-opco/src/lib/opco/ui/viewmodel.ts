@@ -33,8 +33,8 @@ export type ResultView =
       kind: 'to_confirm';
       opcoLabel: string;
       message: string;
-      /** Financement suspendu par l'OPCO : source officielle à afficher, jamais de montant. */
-      suspended?: { sourceUrl: string; verifiedAt: string };
+      /** Financement suspendu par l'OPCO : les montants de l'ancien barème ne sont donnés que pour information. */
+      suspended?: { title: string; sourceUrl: string; verifiedAt: string; past: { label: string; amount: string; detail: string }[] };
     };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -95,10 +95,16 @@ export function buildScenarioView(s: ScenarioResult, priceFor?: PriceFor, bonus?
 
 export function buildResultView(result: EstimateResult, priceFor?: PriceFor, bonus?: BonusInfo | null): ResultView {
   if (result.status === 'to_confirm') {
-    const { opcoLabel, message, reason, sourceUrl, verifiedAt } = result;
-    return reason === 'funding_suspended' && sourceUrl && verifiedAt
-      ? { kind: 'to_confirm', opcoLabel, message, suspended: { sourceUrl, verifiedAt } }
-      : { kind: 'to_confirm', opcoLabel, message };
+    const { opcoLabel, message, suspension, sourceUrl, verifiedAt } = result;
+    if (!suspension || !sourceUrl || !verifiedAt) return { kind: 'to_confirm', opcoLabel, message };
+    const past = suspension.scenarios.map((s) => ({
+      label: `Montant financement ${suspension.rulesYear} à titre d'information : `,
+      amount: formatEuroHt(s.maxCoverageHt),
+      detail:
+        `Formation de ${formatHours(s.hours)} h, ${pluralize(s.participants, 'participant', 'participants')} par session. ${limitSentence(s)}` +
+        (s.limitedBy !== 'annual' && s.annualCeilingHt !== undefined ? ` Budget annuel : ${formatEuroHt(s.annualCeilingHt)} par entreprise.` : ''),
+    }));
+    return { kind: 'to_confirm', opcoLabel, message, suspended: { title: suspension.title, sourceUrl, verifiedAt, past } };
   }
   // Le dépôt avant le début de la formation est obligatoire : on l'ajoute si le barème ne le dit pas déjà.
   // La mention « montants HT, sous réserve… » figure déjà sous le résultat : pas de doublon dans la liste.
@@ -129,7 +135,10 @@ export function summarizeResult(
   noFunding?: NoFundingInfo | null,
 ): string {
   if (result.status === 'to_confirm') {
-    if (result.reason === 'funding_suspended') return `Financement PDC suspendu par ${result.opcoLabel} : aucun montant affiché`;
+    if (result.suspension) {
+      const past = result.suspension.scenarios.map((s) => `${formatHours(s.hours)} h : ${formatEuroHt(s.maxCoverageHt)}`).join(' | ');
+      return `Financement PDC suspendu par ${result.opcoLabel}. Montant ${result.suspension.rulesYear} à titre d'information : ${past}`;
+    }
     const base = noFunding
       ? `Pas de financement PDC ${result.opcoLabel} (${noFunding.label} : PDC réservé aux entreprises de moins de ${noFunding.publicBelow} salariés)`
       : `Barème à confirmer (${result.reason})`;

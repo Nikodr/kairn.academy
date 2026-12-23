@@ -86,7 +86,7 @@ describe("Atlas 2026, branche BET (IDCC 1486)", () => {
 describe("AKTO 2026, branche Commerces de gros (IDCC 0573)", () => {
   const { bands } = rules.opcos.akto.branches.commerces_gros;
 
-  it("financement suspendu sous 50 salariés → message sourcé, aucun montant", () => {
+  it("financement suspendu sous 50 salariés → message sourcé et montant 2026 pour information", () => {
     for (const sizeBand of ["lt11", "11-49"] as const) {
       const r = estimate({ ...base, opco: "akto", sizeBand, idcc: "0573", quoteHt: 1490 });
       expect(r).toMatchObject({ status: "to_confirm", reason: "funding_suspended", opcoLabel: "AKTO" });
@@ -95,6 +95,10 @@ describe("AKTO 2026, branche Commerces de gros (IDCC 0573)", () => {
       expect(r.message).toContain("suspendu");
       expect(r.sourceUrl).toContain("akto.fr");
       expect(r.verifiedAt).toBe("2026-12-23");
+      expect(r.suspension?.title).toBe("Financement AKTO suspendu en attendant le budget 2027.");
+      expect(r.suspension?.rulesYear).toBe(2026);
+      expect(r.suspension?.scenarios.map((s) => s.maxCoverageHt)).toEqual(sizeBand === "lt11" ? [560, 1120] : [280, 560]);
+      expect(r.suspension?.scenarios[0]).not.toHaveProperty("remainingHt");
     }
   });
 

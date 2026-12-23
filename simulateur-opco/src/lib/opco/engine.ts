@@ -24,7 +24,7 @@ interface AktoBranch {
   notes: string[];
   outOfScopeMessage?: Partial<Record<SizeBand, string>>;
   /** Financement suspendu par l'OPCO. À retirer seulement quand AKTO rouvre les demandes. */
-  suspension?: { bands: SizeBand[]; sourceUrl: string; message: string };
+  suspension?: { bands: SizeBand[]; sourceUrl: string; title: string; rulesYear: number; message: string };
 }
 
 const HOURS_PER_DAY = 7;
@@ -184,6 +184,7 @@ export function estimate(input: EstimateInput): EstimateResult {
       );
     }
     if (branch.suspension?.bands.includes(input.sizeBand)) {
+      const suspendedRule = branch.bands[input.sizeBand];
       return {
         status: "to_confirm",
         reason: "funding_suspended",
@@ -192,6 +193,14 @@ export function estimate(input: EstimateInput): EstimateResult {
         message: branch.suspension.message,
         sourceUrl: branch.suspension.sourceUrl,
         verifiedAt: rules.opcos.akto.verifiedAt,
+        suspension: {
+          title: branch.suspension.title,
+          rulesYear: branch.suspension.rulesYear,
+          // Sans le devis : un reste à charge laisserait croire que ce montant est mobilisable.
+          scenarios: suspendedRule
+            ? input.durationsHours.map((h) => computeScenario(h, input.participants, suspendedRule, undefined, input.format))
+            : [],
+        },
       };
     }
     bands = branch.bands;

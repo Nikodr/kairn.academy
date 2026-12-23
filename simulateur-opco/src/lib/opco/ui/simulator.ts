@@ -868,7 +868,13 @@ export function initSimulator(): void {
         body.replaceChildren(
           ...nodes(
             noticeEl,
-            h('div', { class: 'opco-confirm' }, h('h3', {}, `Financement ${view.opcoLabel} suspendu`), h('p', {}, view.message)),
+            h(
+              'div',
+              { class: 'opco-confirm' },
+              h('h3', {}, view.suspended.title),
+              h('p', {}, view.message),
+              ...view.suspended.past.map((p) => h('p', {}, p.label, h('strong', {}, p.amount), h('br', {}), p.detail)),
+            ),
             h(
               'ul',
               { class: 'opco-meta' },

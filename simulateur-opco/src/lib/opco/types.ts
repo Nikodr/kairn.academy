@@ -56,7 +56,7 @@ export type ToConfirmReason =
   | "opco_not_covered"
   | "branch_not_covered"
   | "size_not_covered"
-  /** Barème connu, mais l'OPCO a suspendu le financement : ne jamais afficher de montant. */
+  /** L'OPCO a suspendu le financement : aucun montant mobilisable, seulement l'ancien barème à titre d'information. */
   | "funding_suspended"
   | "invalid_input";
 
@@ -80,6 +80,8 @@ export type EstimateResult =
       /** Source officielle et date de vérification, quand la raison en a une (ex. suspension). */
       sourceUrl?: string;
       verifiedAt?: string;
+      /** Suspension : titre à afficher et ce que donnait le dernier barème, à titre d'information uniquement. */
+      suspension?: { title: string; rulesYear: number; scenarios: ScenarioResult[] };
     };
 
 export interface CompanyInfo {

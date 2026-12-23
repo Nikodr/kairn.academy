@@ -377,13 +377,19 @@ describe('AKTO Commerces de gros (IDCC 0573) : financement suspendu', () => {
   const input = { opco: 'akto' as const, idcc: '0573', sizeBand: '11-49' as const, participants: 3, quoteHt: 1490 };
   const result = estimate({ ...input, durationsHours: [14] });
 
-  it('affiche la suspension et sa source, sans aucun montant', async () => {
+  it("affiche la suspension, sa source et le montant 2026 à titre d'information", async () => {
     const { buildResultView } = await import('../viewmodel');
     const view = buildResultView(result);
     if (view.kind !== 'to_confirm') throw new Error('attendu : to_confirm');
     expect(view.suspended?.sourceUrl).toContain('akto.fr');
     expect(view.message).toContain('suspendu');
     expect(view.message).not.toMatch(/\d\s?€/);
+    expect(view.suspended?.title).toBe('Financement AKTO suspendu en attendant le budget 2027.');
+    expect(view.suspended?.past).toHaveLength(1);
+    const [past] = view.suspended!.past;
+    // 14 h × 40 € × 3 = 1 680 €, borné à 2 jours × 800 € en intra
+    expect(plain(past.label + past.amount)).toBe("Montant financement 2026 à titre d'information : 1 600 € HT");
+    expect(plain(past.detail)).toContain('Budget annuel : 6 000 € HT par entreprise.');
   });
 
   it("enregistre un lead sans montant, avec la raison", async () => {
@@ -392,10 +398,10 @@ describe('AKTO Commerces de gros (IDCC 0573) : financement suspendu', () => {
     expect(payload).toMatchObject({
       opco: 'AKTO',
       resultType: 'Aucun financement PDC',
-      resultSummary: 'Financement PDC suspendu par AKTO : aucun montant affiché',
       quoteCoverageHt: null,
       quoteRemainingHt: null,
       coverage14hHt: null,
     });
+    expect(plain(payload.resultSummary)).toBe("Financement PDC suspendu par AKTO. Montant 2026 à titre d'information : 14 h : 1 600 € HT");
   });
 });
