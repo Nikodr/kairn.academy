@@ -301,6 +301,361 @@
             "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Commerces de gros ne prévoient pas de barème au-delà.",
             "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Commerces de gros ne prévoient pas de barème au-delà."
           }
+        },
+        "dechet": {
+          "label": "Activités du déchet",
+          "idcc": [
+            "2149"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-activites-du-dechet/",
+          "updatedAt": "2026-08-27",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/",
+            "updatedAt": "2026-12-16",
+            "title": "Financement AKTO suspendu en attendant le budget 2027.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Activités du déchet : l'enveloppe 2026 est épuisée. Aucune demande n'est acceptée pour une formation démarrant en 2027 tant que les nouvelles modalités ne sont pas ouvertes ; AKTO annonce les budgets 2027 pour le début de l'année. Nous pouvons étudier avec vous les autres solutions de financement."
+          },
+          "bands": {
+            "lt11": {
+              "annualCapPerCompany": 3000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1250
+            },
+            "11-49": {
+              "annualCapPerCompany": 5000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1250
+            }
+          },
+          "notes": [
+            "Coûts pédagogiques des formations hors Espace Formation."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Activités du déchet ne prévoient pas de barème au-delà.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Activités du déchet ne prévoient pas de barème au-delà."
+          }
+        },
+        "autoroutes": {
+          "label": "Autoroutes",
+          "idcc": [
+            "2583"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-autoroutes/",
+          "updatedAt": "2026-07-09",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/",
+            "updatedAt": "2026-12-16",
+            "title": "Financement AKTO suspendu en attendant le budget 2027.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Autoroutes : l'enveloppe 2026 est épuisée. Aucune demande n'est acceptée pour une formation démarrant en 2027 tant que les nouvelles modalités ne sont pas ouvertes ; AKTO annonce les budgets 2027 pour le début de l'année. Nous pouvons étudier avec vous les autres solutions de financement."
+          },
+          "bands": {
+            "lt11": {
+              "annualCapPerCompany": 4000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1200,
+              "maxHoursPerTrainee": 14
+            },
+            "11-49": {
+              "annualCapPerCompany": 8000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1200,
+              "maxHoursPerTrainee": 14
+            }
+          },
+          "notes": [
+            "Coûts pédagogiques des formations hors Espace Formation.",
+            "En inter-entreprises, prise en charge limitée à 14 heures par salarié."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Autoroutes ne prévoient pas de barème au-delà.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Autoroutes ne prévoient pas de barème au-delà."
+          }
+        },
+        "quincaillerie": {
+          "label": "Commerces de quincaillerie",
+          "idcc": [
+            "3243"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-commerces-de-quincaillerie/",
+          "updatedAt": "2026-10-23",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/",
+            "updatedAt": "2026-12-16",
+            "title": "Financement AKTO suspendu en attendant le budget 2027.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Commerces de quincaillerie : l'enveloppe 2026 est épuisée. Aucune demande n'est acceptée pour une formation démarrant en 2027 tant que les nouvelles modalités ne sont pas ouvertes ; AKTO annonce les budgets 2027 pour le début de l'année. Nous pouvons étudier avec vous les autres solutions de financement."
+          },
+          "bands": {
+            "lt11": {
+              "annualCapPerCompany": 8000,
+              "hourlyCapPerTrainee": 50,
+              "dailyCapIntra": 900
+            },
+            "11-49": {
+              "annualCapPerCompany": 8000,
+              "hourlyCapPerTrainee": 50,
+              "dailyCapIntra": 900
+            }
+          },
+          "notes": [
+            "Coûts pédagogiques des formations hors Espace Formation.",
+            "L'estimation retient le plafond « autres domaines » (50 €/h) ; il est de 80 €/h pour commerce, vente, marketing et management."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Commerces de quincaillerie ne prévoient pas de barème au-delà.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Commerces de quincaillerie ne prévoient pas de barème au-delà."
+          }
+        },
+        "foret_scieries": {
+          "label": "Exploitations forestières et scieries agricoles",
+          "idcc": [
+            "8212"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-exploitations-forestieres-et-scieries-agricoles/",
+          "updatedAt": "2026-09-22",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/",
+            "updatedAt": "2026-12-16",
+            "title": "Financement AKTO suspendu en attendant le budget 2027.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Exploitations forestières et scieries agricoles : l'enveloppe 2026 est épuisée. Aucune demande n'est acceptée pour une formation démarrant en 2027 tant que les nouvelles modalités ne sont pas ouvertes ; AKTO annonce les budgets 2027 pour le début de l'année. Nous pouvons étudier avec vous les autres solutions de financement."
+          },
+          "bands": {
+            "lt11": {
+              "annualCapPerCompany": 6000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1200
+            },
+            "11-49": {
+              "annualCapPerCompany": 10000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1200
+            }
+          },
+          "notes": [
+            "Coûts pédagogiques des formations hors Espace Formation."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Exploitations forestières et scieries agricoles ne prévoient pas de barème au-delà.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Exploitations forestières et scieries agricoles ne prévoient pas de barème au-delà."
+          }
+        },
+        "bois": {
+          "label": "Travail mécanique du bois",
+          "idcc": [
+            "0158"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-travail-mecanique-du-bois/",
+          "updatedAt": "2026-08-31",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/",
+            "updatedAt": "2026-12-16",
+            "title": "Financement AKTO suspendu en attendant le budget 2027.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Travail mécanique du bois : l'enveloppe 2026 est épuisée. Aucune demande n'est acceptée pour une formation démarrant en 2027 tant que les nouvelles modalités ne sont pas ouvertes ; AKTO annonce les budgets 2027 pour le début de l'année. Nous pouvons étudier avec vous les autres solutions de financement."
+          },
+          "bands": {
+            "lt11": {
+              "annualCapPerCompany": 6000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1200
+            },
+            "11-49": {
+              "annualCapPerCompany": 10000,
+              "hourlyCapPerTrainee": 40,
+              "dailyCapIntra": 1200
+            }
+          },
+          "notes": [
+            "Coûts pédagogiques des formations hors Espace Formation."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Travail mécanique du bois ne prévoient pas de barème au-delà.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Travail mécanique du bois ne prévoient pas de barème au-delà."
+          }
+        },
+        "textile": {
+          "label": "Location et entretien textile",
+          "idcc": [
+            "2002"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-location-et-entretien-textile/",
+          "updatedAt": "2026-10-01",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/",
+            "updatedAt": "2026-12-16",
+            "title": "Financement AKTO suspendu en attendant le budget 2027.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Location et entretien textile, hors formations collectives d'Espace Formation : l'enveloppe 2026 est épuisée. Aucune demande n'est acceptée pour une formation démarrant en 2027 tant que les nouvelles modalités ne sont pas ouvertes ; AKTO annonce les budgets 2027 pour le début de l'année. Nous pouvons étudier avec vous les autres solutions de financement."
+          },
+          "bands": {},
+          "notes": [
+            "Barème 2026 retiré par AKTO."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Location et entretien textile ne prévoient pas de barème au-delà.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Location et entretien textile ne prévoient pas de barème au-delà."
+          }
+        },
+        "eau": {
+          "label": "Services d'eau et d'assainissement",
+          "idcc": [
+            "2147"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-services-de-leau-et-dassainissement/",
+          "updatedAt": "2026-06-17",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/breve/entreprises-moins-50-salaries-suspension-financement-formations-pdc/",
+            "updatedAt": "2026-12-16",
+            "title": "Financement AKTO suspendu en attendant le budget 2027.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Services d'eau et d'assainissement : l'enveloppe 2026 est épuisée. Aucune demande n'est acceptée pour une formation démarrant en 2027 tant que les nouvelles modalités ne sont pas ouvertes ; AKTO annonce les budgets 2027 pour le début de l'année. Nous pouvons étudier avec vous les autres solutions de financement."
+          },
+          "bands": {},
+          "notes": [
+            "Barème 2026 retiré par AKTO."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Services d'eau et d'assainissement ne prévoient pas de barème au-delà.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Les règles publiées pour la branche Services d'eau et d'assainissement ne prévoient pas de barème au-delà."
+          }
+        },
+        "enseignement_prive_non_lucratif": {
+          "label": "Enseignement privé non lucratif",
+          "idcc": [
+            "3218",
+            "7520"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-enseignement-prive-non-lucratif/",
+          "updatedAt": "2026-10-05",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-enseignement-prive-non-lucratif/",
+            "updatedAt": "2026-10-05",
+            "title": "Plan de développement des compétences AKTO suspendu : le plan conventionnel peut prendre le relais.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Enseignement privé non lucratif : l'enveloppe 2026 est épuisée. Votre branche maintient toutefois un budget par entreprise via son plan conventionnel « Capital Compétences », réservé aux établissements à jour de leur contribution conventionnelle et sous réserve de fonds disponibles. Les conditions 2027 restent à confirmer auprès d'AKTO.",
+            "conventionalPlan": true
+          },
+          "bands": {
+            "lt11": {
+              "annualCapPerCompany": 3000,
+              "hourlyCapPerTrainee": 35,
+              "dailyCapIntra": 1500
+            },
+            "11-49": {
+              "annualCapPerCompany": 3000,
+              "hourlyCapPerTrainee": 35,
+              "dailyCapIntra": 1500
+            }
+          },
+          "notes": [
+            "Barème du plan conventionnel Capital Compétences, axe 6 (20 €/h ou 750 €/jour pour les formations aux logiciels métiers)."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Votre branche propose toutefois un budget par établissement, quel que soit l'effectif, via son plan conventionnel « Capital Compétences », sous réserve d'être à jour de la contribution conventionnelle.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Votre branche propose toutefois un budget par établissement, quel que soit l'effectif, via son plan conventionnel « Capital Compétences », sous réserve d'être à jour de la contribution conventionnelle."
+          }
+        },
+        "organismes_formation": {
+          "label": "Organismes de formation",
+          "idcc": [
+            "1516"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-organisme-de-formation/",
+          "updatedAt": "2026-10-19",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-organisme-de-formation/",
+            "updatedAt": "2026-10-19",
+            "title": "Plan de développement des compétences AKTO suspendu : le plan conventionnel peut prendre le relais.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Organismes de formation : l'enveloppe 2026 est épuisée. Votre branche permet toutefois une prise en charge au titre de son plan conventionnel, réservée aux entreprises à jour de leur contribution conventionnelle et sous réserve de fonds disponibles. Les conditions 2027 restent à confirmer auprès d'AKTO.",
+            "conventionalPlan": true
+          },
+          "bands": {
+            "lt11": {
+              "annualCapPerCompany": 10000,
+              "hourlyCapPerTrainee": 60,
+              "dailyCapIntra": 2000
+            },
+            "11-49": {
+              "annualCapPerCompany": 10000,
+              "hourlyCapPerTrainee": 60,
+              "dailyCapIntra": 2000
+            }
+          },
+          "notes": [
+            "Barème du plan conventionnel. L'intra-entreprise suppose au moins 3 stagiaires."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Pour 50 salariés et plus, votre branche finance les formations par son plan conventionnel, avec un budget qui dépend de la contribution conventionnelle versée par l'entreprise.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Pour 50 salariés et plus, votre branche finance les formations par son plan conventionnel, avec un budget qui dépend de la contribution conventionnelle versée par l'entreprise."
+          }
+        },
+        "proprete": {
+          "label": "Propreté et services associés",
+          "idcc": [
+            "3043"
+          ],
+          "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-proprete/",
+          "updatedAt": "2026-12-16",
+          "suspension": {
+            "bands": [
+              "lt11",
+              "11-49"
+            ],
+            "sourceUrl": "https://www.akto.fr/regles-de-prise-en-charge-proprete/",
+            "updatedAt": "2026-12-16",
+            "title": "Plan de développement des compétences AKTO suspendu : le plan conventionnel peut prendre le relais.",
+            "rulesYear": 2026,
+            "message": "AKTO a suspendu le financement du plan de développement des compétences pour les entreprises de moins de 50 salariés de la branche Propreté et services associés : l'enveloppe 2026 est épuisée. Votre branche met toutefois à disposition le budget de son plan conventionnel, sous réserve de fonds disponibles : les actions prioritaires (dont le management) sont ouvertes à toutes les entreprises, les autres formations aux entreprises de 11 salariés et plus à jour de leur contribution conventionnelle. Les conditions 2027 restent à confirmer auprès d'AKTO.",
+            "conventionalPlan": true
+          },
+          "bands": {},
+          "notes": [
+            "Plan conventionnel : 40 €/h en inter-entreprises, 1 120 €/jour (2 à 4 stagiaires) ou 2 800 €/jour (5 à 12) en intra. Pas de plafond annuel publié."
+          ],
+          "outOfScopeMessage": {
+            "50-299": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Pour 50 salariés et plus, votre branche peut financer les formations par son plan conventionnel, sous réserve de fonds disponibles et d'être à jour de la contribution conventionnelle.",
+            "300+": "Chez AKTO, le plan de développement des compétences mutualisé ne finance que les entreprises de moins de 50 salariés. Pour 50 salariés et plus, votre branche peut financer les formations par son plan conventionnel, sous réserve de fonds disponibles et d'être à jour de la contribution conventionnelle."
+          }
         }
       },
       "notes": [

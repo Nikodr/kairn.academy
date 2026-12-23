@@ -880,7 +880,7 @@ export function initSimulator(): void {
               { class: 'opco-meta' },
               item(
                 'Source officielle : ',
-                h('a', { attrs: { href: view.suspended.sourceUrl, target: '_blank', rel: 'noopener noreferrer' } }, `annonce de suspension ${view.opcoLabel}`),
+                h('a', { attrs: { href: view.suspended.sourceUrl, target: '_blank', rel: 'noopener noreferrer' } }, view.suspended.sourceLabel),
                 `, vérifiée le ${formatDateFr(view.suspended.verifiedAt)}.`,
               ),
             ),

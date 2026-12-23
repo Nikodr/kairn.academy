@@ -405,3 +405,33 @@ describe('AKTO Commerces de gros (IDCC 0573) : financement suspendu', () => {
     expect(plain(payload.resultSummary)).toBe("Financement PDC suspendu par AKTO. Montant 2026 à titre d'information : 14 h : 1 600 € HT");
   });
 });
+
+describe('AKTO : plan conventionnel en relais et branches sans barème publié', () => {
+  const view = async (idcc: string, hours = 14) => {
+    const { buildResultView } = await import('../viewmodel');
+    const result = estimate({ opco: 'akto', idcc, sizeBand: '11-49', participants: 1, durationsHours: [hours] });
+    const v = buildResultView(result);
+    if (v.kind !== 'to_confirm' || !v.suspended) throw new Error('attendu : suspendu');
+    return { ...v.suspended, summary: plain(summarizeDisplayed(result, null)) };
+  };
+
+  it('organismes de formation : montant du plan conventionnel, source de la branche', async () => {
+    const v = await view('1516');
+    expect(v.title).toContain('plan conventionnel');
+    expect(v.sourceUrl).toContain('organisme-de-formation');
+    expect(plain(v.past[0].label + v.past[0].amount)).toBe("Montant plan conventionnel 2026 à titre d'information : 840 € HT");
+    expect(v.summary).toContain('relais possible : plan conventionnel');
+  });
+
+  it("services d'eau : aucun montant, puisque le barème n'est plus publié", async () => {
+    const v = await view('2147');
+    expect(v.title).toBe('Financement AKTO suspendu en attendant le budget 2027.');
+    expect(v.past).toEqual([]);
+    expect(v.summary).toBe('Financement PDC suspendu par AKTO. Aucun montant publié');
+  });
+
+  it('autoroutes : le taux affiché tient compte de la limite de 14 h', async () => {
+    const v = await view('2583', 21);
+    expect(plain(v.past[0].detail)).toContain('40 € HT par heure et par stagiaire, dans la limite de 14 h.');
+  });
+});
