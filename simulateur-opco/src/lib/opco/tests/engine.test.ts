@@ -141,6 +141,56 @@ describe("AKTO 2026, branche Commerces de gros (IDCC 0573)", () => {
   });
 });
 
+describe("AKTO : les dix autres branches au PDC suspendu", () => {
+  // [idcc, montants 2026 pour 1 participant et 7 / 14 h, plan conventionnel en relais]
+  const cases: [string, number[], boolean][] = [
+    ["2149", [280, 560], false],
+    ["2583", [280, 560], false],
+    ["3243", [350, 700], false],
+    ["8212", [280, 560], false],
+    ["0158", [280, 560], false],
+    ["2002", [], false], // barème retiré par AKTO
+    ["2147", [], false], // barème retiré par AKTO
+    ["3218", [245, 490], true],
+    ["7520", [245, 490], true],
+    ["1516", [420, 840], true],
+    ["3043", [], true], // pas de plafond annuel publié
+  ];
+
+  it.each(cases)("IDCC %s", (idcc, amounts, conventionalPlan) => {
+    expect(opcoFromIdcc(idcc)).toBe("akto");
+    for (const sizeBand of ["lt11", "11-49"] as const) {
+      const r = estimate({ ...base, opco: "akto", sizeBand, idcc });
+      if (r.status !== "to_confirm") throw new Error("attendu : to_confirm");
+      expect(r.reason).toBe("funding_suspended");
+      expect(r.suspension?.scenarios.map((s) => s.maxCoverageHt)).toEqual(amounts);
+      expect(r.suspension?.conventionalPlan).toBe(conventionalPlan);
+      expect(r.message.includes("plan conventionnel")).toBe(conventionalPlan);
+      expect(r.sourceUrl).toContain("akto.fr");
+    }
+    const big = estimate({ ...base, opco: "akto", sizeBand: "50-299", idcc });
+    expect(big).toMatchObject({ status: "to_confirm", reason: "size_not_covered" });
+    if (big.status === "to_confirm") expect(big.message.includes("plan conventionnel")).toBe(conventionalPlan);
+  });
+
+  it("un IDCC n'appartient qu'à une seule branche", () => {
+    const all = Object.values(rules.opcos.akto.branches).flatMap((b) => b.idcc);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it("plafonds annuels et journaliers propres à chaque branche", () => {
+    const cap = (idcc: string, sizeBand: "lt11" | "11-49", participants: number, hours: number) => {
+      const r = estimate({ opco: "akto", idcc, sizeBand, participants, durationsHours: [hours] });
+      return r.status === "to_confirm" ? r.suspension?.scenarios[0] : undefined;
+    };
+    expect(cap("2149", "lt11", 12, 21)).toMatchObject({ maxCoverageHt: 3000, limitedBy: "annual" });
+    expect(cap("2149", "11-49", 12, 14)).toMatchObject({ maxCoverageHt: 2500, limitedBy: "daily" });
+    expect(cap("1516", "lt11", 12, 14)).toMatchObject({ maxCoverageHt: 4000, limitedBy: "daily" });
+    // Autoroutes : 14 h financées au plus par salarié
+    expect(cap("2583", "lt11", 1, 21)).toMatchObject({ maxCoverageHt: 560, hourlyCapHours: 14, limitedBy: "hourly" });
+  });
+});
+
 describe("cas non couverts", () => {
   it("OPCO sans barème intégré → à confirmer", () => {
     const r = estimate({ ...base, opco: "opco2i", sizeBand: "lt11" });

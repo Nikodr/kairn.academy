@@ -39,6 +39,8 @@ export interface ScenarioResult {
   maxCoverageHt: number;
   /** Plafond horaire cumulé (par stagiaire × heures × participants), s'il existe. */
   hourlyCeilingHt?: number;
+  /** Heures retenues pour le plafond horaire, si le barème les limite en dessous de la durée simulée. */
+  hourlyCapHours?: number;
   /** Plafond journalier intra-entreprise cumulé (journées de 7 h), s'il s'applique. */
   dailyCeilingHt?: number;
   /** Plafond annuel par entreprise, s'il existe. */
@@ -81,7 +83,14 @@ export type EstimateResult =
       sourceUrl?: string;
       verifiedAt?: string;
       /** Suspension : titre à afficher et ce que donnait le dernier barème, à titre d'information uniquement. */
-      suspension?: { title: string; rulesYear: number; scenarios: ScenarioResult[] };
+      suspension?: {
+        title: string;
+        rulesYear: number;
+        /** Le plan conventionnel de la branche prend le relais : les montants sont alors ceux de ce plan. */
+        conventionalPlan: boolean;
+        /** Vide si aucun barème n'est publié. */
+        scenarios: ScenarioResult[];
+      };
     };
 
 export interface CompanyInfo {

@@ -13,6 +13,8 @@ interface BandRule {
   hourlyCapPerTrainee?: number;
   /** Plafond par jour de formation pour le groupe, en intra-entreprise. */
   dailyCapIntra?: number;
+  /** Nombre d'heures financées par stagiaire (plafond horaire). */
+  maxHoursPerTrainee?: number;
 }
 type Bands = Partial<Record<SizeBand, BandRule>>;
 
@@ -24,7 +26,7 @@ interface AktoBranch {
   notes: string[];
   outOfScopeMessage?: Partial<Record<SizeBand, string>>;
   /** Financement suspendu par l'OPCO. À retirer seulement quand AKTO rouvre les demandes. */
-  suspension?: { bands: SizeBand[]; sourceUrl: string; title: string; rulesYear: number; message: string };
+  suspension?: { bands: SizeBand[]; sourceUrl: string; title: string; rulesYear: number; message: string; conventionalPlan?: boolean };
 }
 
 const HOURS_PER_DAY = 7;
@@ -61,9 +63,10 @@ export function computeScenario(
   quoteHt?: number,
   format?: EstimateInput["format"],
 ): ScenarioResult {
+  const paidHours = Math.min(hours, rule.maxHoursPerTrainee ?? hours);
   const hourlyCeiling =
     rule.hourlyCapPerTrainee !== undefined
-      ? round2(rule.hourlyCapPerTrainee * hours * participants)
+      ? round2(rule.hourlyCapPerTrainee * paidHours * participants)
       : undefined;
   const annualCeiling = rule.annualCapPerCompany;
   const dailyCeiling =
@@ -86,6 +89,7 @@ export function computeScenario(
     participants,
     maxCoverageHt: maxCoverage,
     hourlyCeilingHt: hourlyCeiling,
+    ...(paidHours < hours ? { hourlyCapHours: paidHours } : {}),
     dailyCeilingHt: dailyCeiling,
     annualCeilingHt: annualCeiling,
     limitedBy,
@@ -196,6 +200,7 @@ export function estimate(input: EstimateInput): EstimateResult {
         suspension: {
           title: branch.suspension.title,
           rulesYear: branch.suspension.rulesYear,
+          conventionalPlan: branch.suspension.conventionalPlan ?? false,
           // Sans le devis : un reste à charge laisserait croire que ce montant est mobilisable.
           scenarios: suspendedRule
             ? input.durationsHours.map((h) => computeScenario(h, input.participants, suspendedRule, undefined, input.format))

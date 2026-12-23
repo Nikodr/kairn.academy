@@ -34,7 +34,7 @@ export type ResultView =
       opcoLabel: string;
       message: string;
       /** Financement suspendu par l'OPCO : les montants de l'ancien barème ne sont donnés que pour information. */
-      suspended?: { title: string; sourceUrl: string; verifiedAt: string; past: { label: string; amount: string; detail: string }[] };
+      suspended?: { title: string; sourceLabel: string; sourceUrl: string; verifiedAt: string; past: { label: string; amount: string; detail: string }[] };
     };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -54,8 +54,9 @@ function limitSentence(s: ScenarioResult): string {
   if (s.limitedBy === 'annual') {
     return `Limité par le budget annuel de l'entreprise (${formatEuroHt(annual ?? s.maxCoverageHt)} par an). Le plafond horaire seul aurait donné ${formatEuroHt(s.hourlyCeilingHt)}.`;
   }
-  const rate = round2(s.hourlyCeilingHt / (s.hours * s.participants));
-  return `Limité par le plafond horaire de ${formatEuroHt(rate)} par heure et par stagiaire.`;
+  const rate = round2(s.hourlyCeilingHt / ((s.hourlyCapHours ?? s.hours) * s.participants));
+  const maxHours = s.hourlyCapHours === undefined ? '' : `, dans la limite de ${formatHours(s.hourlyCapHours)} h`;
+  return `Limité par le plafond horaire de ${formatEuroHt(rate)} par heure et par stagiaire${maxHours}.`;
 }
 
 export type PriceFor = (hours: number) => number | undefined;
@@ -98,13 +99,14 @@ export function buildResultView(result: EstimateResult, priceFor?: PriceFor, bon
     const { opcoLabel, message, suspension, sourceUrl, verifiedAt } = result;
     if (!suspension || !sourceUrl || !verifiedAt) return { kind: 'to_confirm', opcoLabel, message };
     const past = suspension.scenarios.map((s) => ({
-      label: `Montant financement ${suspension.rulesYear} à titre d'information : `,
+      label: `Montant ${suspension.conventionalPlan ? 'plan conventionnel' : 'financement'} ${suspension.rulesYear} à titre d'information : `,
       amount: formatEuroHt(s.maxCoverageHt),
       detail:
         `Formation de ${formatHours(s.hours)} h, ${pluralize(s.participants, 'participant', 'participants')} par session. ${limitSentence(s)}` +
         (s.limitedBy !== 'annual' && s.annualCeilingHt !== undefined ? ` Budget annuel : ${formatEuroHt(s.annualCeilingHt)} par entreprise.` : ''),
     }));
-    return { kind: 'to_confirm', opcoLabel, message, suspended: { title: suspension.title, sourceUrl, verifiedAt, past } };
+    const sourceLabel = suspension.conventionalPlan ? `règles de prise en charge ${opcoLabel} de votre branche` : `annonce de suspension ${opcoLabel}`;
+    return { kind: 'to_confirm', opcoLabel, message, suspended: { title: suspension.title, sourceLabel, sourceUrl, verifiedAt, past } };
   }
   // Le dépôt avant le début de la formation est obligatoire : on l'ajoute si le barème ne le dit pas déjà.
   // La mention « montants HT, sous réserve… » figure déjà sous le résultat : pas de doublon dans la liste.
@@ -137,7 +139,9 @@ export function summarizeResult(
   if (result.status === 'to_confirm') {
     if (result.suspension) {
       const past = result.suspension.scenarios.map((s) => `${formatHours(s.hours)} h : ${formatEuroHt(s.maxCoverageHt)}`).join(' | ');
-      return `Financement PDC suspendu par ${result.opcoLabel}. Montant ${result.suspension.rulesYear} à titre d'information : ${past}`;
+      const relay = result.suspension.conventionalPlan;
+      const base = `Financement PDC suspendu par ${result.opcoLabel}${relay ? ' (relais possible : plan conventionnel)' : ''}.`;
+      return past ? `${base} Montant ${relay ? 'plan conventionnel ' : ''}${result.suspension.rulesYear} à titre d'information : ${past}` : `${base} Aucun montant publié`;
     }
     const base = noFunding
       ? `Pas de financement PDC ${result.opcoLabel} (${noFunding.label} : PDC réservé aux entreprises de moins de ${noFunding.publicBelow} salariés)`
