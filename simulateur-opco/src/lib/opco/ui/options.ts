@@ -4,6 +4,7 @@ import type { OpcoId, SizeBand } from '../types';
 const OPCO_LABELS = {
   afdas: rules.opcos.afdas.label,
   atlas: rules.opcos.atlas.label,
+  akto: rules.opcos.akto.label,
   ...rules.labels,
 } as Record<OpcoId, string>;
 

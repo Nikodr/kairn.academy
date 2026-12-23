@@ -372,3 +372,30 @@ describe('branches Atlas banque / assurance / finance et absence de PDC à 50 sa
     expect(noFundingFor({ opco: 'atlas', sizeBand: '50-299' })).toBeNull();
   });
 });
+
+describe('AKTO Commerces de gros (IDCC 0573) : financement suspendu', () => {
+  const input = { opco: 'akto' as const, idcc: '0573', sizeBand: '11-49' as const, participants: 3, quoteHt: 1490 };
+  const result = estimate({ ...input, durationsHours: [14] });
+
+  it('affiche la suspension et sa source, sans aucun montant', async () => {
+    const { buildResultView } = await import('../viewmodel');
+    const view = buildResultView(result);
+    if (view.kind !== 'to_confirm') throw new Error('attendu : to_confirm');
+    expect(view.suspended?.sourceUrl).toContain('akto.fr');
+    expect(view.message).toContain('suspendu');
+    expect(view.message).not.toMatch(/\d\s?€/);
+  });
+
+  it("enregistre un lead sans montant, avec la raison", async () => {
+    const { buildLeadPayload } = await import('../leads');
+    const payload = buildLeadPayload({ firstName: 'A', email: 'a@b.fr', companyName: 'X', turnstileToken: 't', ...input, result, generic: null });
+    expect(payload).toMatchObject({
+      opco: 'AKTO',
+      resultType: 'Aucun financement PDC',
+      resultSummary: 'Financement PDC suspendu par AKTO : aucun montant affiché',
+      quoteCoverageHt: null,
+      quoteRemainingHt: null,
+      coverage14hHt: null,
+    });
+  });
+});

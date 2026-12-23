@@ -11,12 +11,28 @@ import type {
 interface BandRule {
   annualCapPerCompany: number;
   hourlyCapPerTrainee?: number;
+  /** Plafond par jour de formation pour le groupe, en intra-entreprise. */
+  dailyCapIntra?: number;
 }
 type Bands = Partial<Record<SizeBand, BandRule>>;
+
+interface AktoBranch {
+  label: string;
+  idcc: string[];
+  sourceUrl: string;
+  bands: Bands;
+  notes: string[];
+  outOfScopeMessage?: Partial<Record<SizeBand, string>>;
+  /** Financement suspendu par l'OPCO. À retirer seulement quand AKTO rouvre les demandes. */
+  suspension?: { bands: SizeBand[]; sourceUrl: string; message: string };
+}
+
+const HOURS_PER_DAY = 7;
 
 const verifiedLabels: Record<string, string> = {
   afdas: rules.opcos.afdas.label,
   atlas: rules.opcos.atlas.label,
+  akto: rules.opcos.akto.label,
 };
 
 function opcoLabel(opco: OpcoId): string {
@@ -37,26 +53,40 @@ function toConfirm(
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-function computeScenario(
+/** Exportée pour les tests (barèmes suspendus) ; l'API publique est `estimate`. */
+export function computeScenario(
   hours: number,
   participants: number,
   rule: BandRule,
   quoteHt?: number,
+  format?: EstimateInput["format"],
 ): ScenarioResult {
   const hourlyCeiling =
     rule.hourlyCapPerTrainee !== undefined
       ? round2(rule.hourlyCapPerTrainee * hours * participants)
       : undefined;
   const annualCeiling = rule.annualCapPerCompany;
-  const limitedBy =
-    hourlyCeiling !== undefined && hourlyCeiling < annualCeiling ? "hourly" : "annual";
-  const maxCoverage = hourlyCeiling !== undefined ? Math.min(hourlyCeiling, annualCeiling) : annualCeiling;
+  const dailyCeiling =
+    rule.dailyCapIntra !== undefined && format !== "inter"
+      ? round2((rule.dailyCapIntra * hours) / HOURS_PER_DAY)
+      : undefined;
+  let maxCoverage = annualCeiling;
+  let limitedBy: ScenarioResult["limitedBy"] = "annual";
+  if (dailyCeiling !== undefined && dailyCeiling < maxCoverage) {
+    maxCoverage = dailyCeiling;
+    limitedBy = "daily";
+  }
+  if (hourlyCeiling !== undefined && hourlyCeiling < maxCoverage) {
+    maxCoverage = hourlyCeiling;
+    limitedBy = "hourly";
+  }
 
   const result: ScenarioResult = {
     hours,
     participants,
     maxCoverageHt: maxCoverage,
     hourlyCeilingHt: hourlyCeiling,
+    dailyCeilingHt: dailyCeiling,
     annualCeilingHt: annualCeiling,
     limitedBy,
   };
@@ -81,16 +111,27 @@ function validate(input: EstimateInput): string | null {
   return null;
 }
 
+/** Les IDCC ont 4 chiffres dans les tables ("0573"), mais sont souvent écrits sans zéro initial ("573"). */
+const normalizeIdcc = (idcc: string) => idcc.trim().padStart(4, "0");
+
+function aktoBranchFromIdcc(idcc?: string): AktoBranch | undefined {
+  if (!idcc) return undefined;
+  const code = normalizeIdcc(idcc);
+  return Object.values(rules.opcos.akto.branches as Record<string, AktoBranch>).find((b) =>
+    b.idcc.includes(code),
+  );
+}
+
 /** Branche Atlas déduite de l'IDCC (undefined si inconnue ou non chiffrée). */
 export function atlasBranchFromIdcc(idcc?: string): string | undefined {
   if (!idcc) return undefined;
-  const entry = (idccTable.map as Record<string, { opco?: string; atlasBranch?: string }>)[idcc];
+  const entry = (idccTable.map as Record<string, { opco?: string; atlasBranch?: string }>)[normalizeIdcc(idcc)];
   return entry?.opco === "atlas" ? entry.atlasBranch : undefined;
 }
 
 /** OPCO suggéré d'après un IDCC (undefined si la table ne le connaît pas : l'utilisateur choisit). */
 export function opcoFromIdcc(idcc: string): OpcoId | undefined {
-  const entry = (idccTable.map as Record<string, { opco?: string }>)[idcc];
+  const entry = (idccTable.map as Record<string, { opco?: string }>)[normalizeIdcc(idcc)];
   return entry?.opco as OpcoId | undefined;
 }
 
@@ -133,6 +174,32 @@ export function estimate(input: EstimateInput): EstimateResult {
     verifiedAt = rules.opcos.atlas.verifiedAt;
     scheme = `${rules.opcos.atlas.scheme} · ${branch.label}`;
     notes = [...branch.notes];
+  } else if (input.opco === "akto") {
+    const branch = aktoBranchFromIdcc(input.idcc);
+    if (!branch) {
+      return toConfirm(
+        input.opco,
+        "branch_not_covered",
+        confirmMsg("Le barème d'AKTO dépend de votre branche professionnelle, que nous n'avons pas encore intégrée."),
+      );
+    }
+    if (branch.suspension?.bands.includes(input.sizeBand)) {
+      return {
+        status: "to_confirm",
+        reason: "funding_suspended",
+        opco: input.opco,
+        opcoLabel: opcoLabel(input.opco),
+        message: branch.suspension.message,
+        sourceUrl: branch.suspension.sourceUrl,
+        verifiedAt: rules.opcos.akto.verifiedAt,
+      };
+    }
+    bands = branch.bands;
+    sourceUrl = branch.sourceUrl;
+    verifiedAt = rules.opcos.akto.verifiedAt;
+    scheme = `${rules.opcos.akto.scheme} · ${branch.label}`;
+    notes = [...branch.notes];
+    outOfScope = branch.outOfScopeMessage ?? {};
   } else {
     return toConfirm(
       input.opco,
@@ -154,7 +221,7 @@ export function estimate(input: EstimateInput): EstimateResult {
   }
 
   const scenarios = input.durationsHours.map((h) =>
-    computeScenario(h, input.participants, bandRule, input.quoteHt),
+    computeScenario(h, input.participants, bandRule, input.quoteHt, input.format),
   );
 
   return {

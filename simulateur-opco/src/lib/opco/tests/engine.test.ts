@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { estimate, opcoFromIdcc } from "../engine";
+import { computeScenario, estimate, opcoFromIdcc } from "../engine";
+import rules from "../data/opco-rules.json";
 import { normalizeCompany, sizeBandFromInsee } from "../registry";
 
 const base = { participants: 1, durationsHours: [7, 14] };
@@ -72,13 +73,67 @@ describe("Atlas 2026, branche BET (IDCC 1486)", () => {
   });
 
   it("renvoie « à confirmer » si la branche n'est pas chiffrée", () => {
-    const r = estimate({ ...base, opco: "atlas", sizeBand: "lt11", idcc: "787" });
+    const r = estimate({ ...base, opco: "atlas", sizeBand: "lt11", idcc: "3210" });
     expect(r).toMatchObject({ status: "to_confirm", reason: "branch_not_covered" });
   });
 
   it("renvoie « à confirmer » sans IDCC", () => {
     const r = estimate({ ...base, opco: "atlas", sizeBand: "lt11" });
     expect(r).toMatchObject({ status: "to_confirm", reason: "branch_not_covered" });
+  });
+});
+
+describe("AKTO 2026, branche Commerces de gros (IDCC 0573)", () => {
+  const { bands } = rules.opcos.akto.branches.commerces_gros;
+
+  it("financement suspendu sous 50 salariés → message sourcé, aucun montant", () => {
+    for (const sizeBand of ["lt11", "11-49"] as const) {
+      const r = estimate({ ...base, opco: "akto", sizeBand, idcc: "0573", quoteHt: 1490 });
+      expect(r).toMatchObject({ status: "to_confirm", reason: "funding_suspended", opcoLabel: "AKTO" });
+      expect(r).not.toHaveProperty("scenarios");
+      if (r.status !== "to_confirm") throw new Error("attendu : to_confirm");
+      expect(r.message).toContain("suspendu");
+      expect(r.sourceUrl).toContain("akto.fr");
+      expect(r.verifiedAt).toBe("2026-12-23");
+    }
+  });
+
+  it("accepte l'IDCC écrit sans zéro initial", () => {
+    expect(opcoFromIdcc("0573")).toBe("akto");
+    expect(opcoFromIdcc("573")).toBe("akto");
+    expect(estimate({ ...base, opco: "akto", sizeBand: "lt11", idcc: "573" })).toMatchObject({
+      reason: "funding_suspended",
+    });
+  });
+
+  it("50 salariés et plus → hors PDC mutualisé", () => {
+    for (const sizeBand of ["50-299", "300+"] as const) {
+      const r = estimate({ ...base, opco: "akto", sizeBand, idcc: "0573" });
+      expect(r).toMatchObject({ status: "to_confirm", reason: "size_not_covered" });
+      if (r.status === "to_confirm") expect(r.message).toContain("moins de 50 salariés");
+    }
+  });
+
+  it("autre branche AKTO ou IDCC absent → à confirmer", () => {
+    expect(estimate({ ...base, opco: "akto", sizeBand: "lt11", idcc: "1979" })).toMatchObject({ reason: "branch_not_covered" });
+    expect(estimate({ ...base, opco: "akto", sizeBand: "lt11" })).toMatchObject({ reason: "branch_not_covered" });
+  });
+
+  // Barème actuellement suspendu : testé directement pour être prêt à la réouverture.
+  it("barème : 80 €/h (moins de 11) et 40 €/h (11 à 49)", () => {
+    expect([7, 14].map((h) => computeScenario(h, 1, bands.lt11).maxCoverageHt)).toEqual([560, 1120]);
+    expect([7, 14].map((h) => computeScenario(h, 1, bands["11-49"]).maxCoverageHt)).toEqual([280, 560]);
+  });
+
+  it("barème : l'intra est borné à la journée, pas l'inter", () => {
+    // 14 h × 80 € × 3 = 3 360 € ; intra : 2 jours × 1 000 €
+    expect(computeScenario(14, 3, bands.lt11)).toMatchObject({ maxCoverageHt: 2000, limitedBy: "daily" });
+    expect(computeScenario(14, 3, bands.lt11, undefined, "inter")).toMatchObject({ maxCoverageHt: 3360, limitedBy: "hourly" });
+    expect(computeScenario(14, 3, bands["11-49"])).toMatchObject({ maxCoverageHt: 1600, limitedBy: "daily" });
+  });
+
+  it("barème : budget annuel de 6 000 €", () => {
+    expect(computeScenario(14, 10, bands.lt11, undefined, "inter")).toMatchObject({ maxCoverageHt: 6000, limitedBy: "annual" });
   });
 });
 

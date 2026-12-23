@@ -55,7 +55,8 @@ export interface LeadInput {
 
 function resultTypeOf(input: LeadInput): ResultType {
   if (input.result.status === 'estimated') return 'Chiffré';
-  if (noFundingForResult(input, input.result)) return 'Aucun financement PDC';
+  // Une suspension réutilise ce type (valeur déjà connue de Brevo) ; le résumé précise qu'il s'agit d'une suspension.
+  if (input.result.reason === 'funding_suspended' || noFundingForResult(input, input.result)) return 'Aucun financement PDC';
   return input.generic ? 'Fourchette générique' : 'À confirmer';
 }
 

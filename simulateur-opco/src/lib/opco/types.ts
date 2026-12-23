@@ -19,13 +19,18 @@ export interface EstimateInput {
   /** Convention collective de l'entreprise (nécessaire pour les OPCO au barème par branche, ex. Atlas). */
   idcc?: string;
   participants: number;
+  /**
+   * Modalité de la formation. Certains barèmes plafonnent l'intra-entreprise à la journée (ex. AKTO).
+   * Non renseignée : le plafond journalier intra s'applique, par prudence.
+   */
+  format?: "inter" | "intra";
   /** Durées simulées, en heures (ex. [7, 14]). */
   durationsHours: number[];
   /** Montant HT d'un devis, si le prospect le connaît. Total pour tous les participants. */
   quoteHt?: number;
 }
 
-export type LimitingFactor = "hourly" | "annual" | "quote";
+export type LimitingFactor = "hourly" | "daily" | "annual" | "quote";
 
 export interface ScenarioResult {
   hours: number;
@@ -34,9 +39,11 @@ export interface ScenarioResult {
   maxCoverageHt: number;
   /** Plafond horaire cumulé (par stagiaire × heures × participants), s'il existe. */
   hourlyCeilingHt?: number;
+  /** Plafond journalier intra-entreprise cumulé (journées de 7 h), s'il s'applique. */
+  dailyCeilingHt?: number;
   /** Plafond annuel par entreprise, s'il existe. */
   annualCeilingHt?: number;
-  /** Ce qui borne le plafond : le barème horaire ou le budget annuel. */
+  /** Ce qui borne le plafond : le barème horaire, le plafond journalier intra ou le budget annuel. */
   limitedBy: Exclude<LimitingFactor, "quote">;
   /** Renseignés uniquement si un devis a été saisi. */
   coveredHt?: number;
@@ -49,6 +56,8 @@ export type ToConfirmReason =
   | "opco_not_covered"
   | "branch_not_covered"
   | "size_not_covered"
+  /** Barème connu, mais l'OPCO a suspendu le financement : ne jamais afficher de montant. */
+  | "funding_suspended"
   | "invalid_input";
 
 export type EstimateResult =
@@ -68,6 +77,9 @@ export type EstimateResult =
       opco: OpcoId;
       opcoLabel: string;
       message: string;
+      /** Source officielle et date de vérification, quand la raison en a une (ex. suspension). */
+      sourceUrl?: string;
+      verifiedAt?: string;
     };
 
 export interface CompanyInfo {

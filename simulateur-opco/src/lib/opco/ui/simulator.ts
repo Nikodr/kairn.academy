@@ -864,6 +864,24 @@ export function initSimulator(): void {
         );
         return;
       }
+      if (view.suspended) {
+        body.replaceChildren(
+          ...nodes(
+            noticeEl,
+            h('div', { class: 'opco-confirm' }, h('h3', {}, `Financement ${view.opcoLabel} suspendu`), h('p', {}, view.message)),
+            h(
+              'ul',
+              { class: 'opco-meta' },
+              item(
+                'Source officielle : ',
+                h('a', { attrs: { href: view.suspended.sourceUrl, target: '_blank', rel: 'noopener noreferrer' } }, `annonce de suspension ${view.opcoLabel}`),
+                `, vérifiée le ${formatDateFr(view.suspended.verifiedAt)}.`,
+              ),
+            ),
+          ),
+        );
+        return;
+      }
       const none = noFundingForResult(profile, result);
       const standalone = bonus && !generic ? bonusNotes(bonus, true, !none) : [];
       body.replaceChildren(
