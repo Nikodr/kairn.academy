@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · kairn.academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/gabarito.css?v=20261226b">
+<link rel="stylesheet" href="/assets/formations.css?v=20261226b">
+<style>/* En-tête fixe : toujours visible au défilement */
+html { scroll-padding-top: 88px; }
+header.top { position: sticky; top: 0; z-index: 60; }
+header.top::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--ground, #FBF7FA); border-bottom: 1px solid rgba(36, 2, 30, .08); }
+html { overflow-x: clip; }
+</style>
+<style>
+.legal ul { margin: 28px 0 0; padding: 0; list-style: none; font-size: 18px; }
+.legal li a { display: inline-block; padding: 10px 0; }
+.legal .lead { margin-top: 20px; }
+.legal { padding-block: 8px clamp(56px, 9vh, 112px); }
+.legal h1 { font-size: clamp(36px, 4.4vw, 64px); margin-top: clamp(28px, 6vh, 64px); }
+.legal .updated { margin: 16px 0 0; font-size: 14px; color: var(--plum-600); }
+.legal-grid { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); margin-top: clamp(32px, 6vh, 64px); align-items: start; }
+.legal-toc { position: sticky; top: 104px; }
+.legal-toc p { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--plum-600); }
+.legal-toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; border-left: 1px solid var(--line); }
+.legal-toc a { display: block; padding: 8px 14px; margin-left: -1px; border-left: 2px solid transparent; font-size: 15px; line-height: 1.35; color: var(--plum-600); text-decoration: none; }
+.legal-toc a:hover { color: var(--plum); border-left-color: var(--orange); }
+.legal-body { max-width: 72ch; font-size: 17px; line-height: 1.65; }
+.legal-body section + section { margin-top: 44px; }
+.legal-body h2 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 800; margin: 0 0 14px; scroll-margin-top: 104px; }
+.legal-body p { margin: 0 0 14px; color: var(--plum-950); }
+.legal-body a { text-decoration-color: var(--orange); text-decoration-thickness: 2px; font-weight: 600; }
+.legal-body a:hover { background: var(--orange-wash); }
+@media (max-width: 860px) {
+  .legal-grid { grid-template-columns: 1fr; gap: 28px; }
+  .legal-toc { position: static; }
+  .legal-toc ol { border-left: 0; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .legal-toc a { padding: 10px 0; border-left: 0; }
+}
+@media (max-width: 520px) { .legal-toc ol { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="logo" href="/"><img src="/assets/logo-kairn-academy-640.webp" alt="kairn.academy, accueil" width="640" height="111"></a>
+  <nav class="top-nav" aria-label="Navigation principale">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <ul class="nav-links" id="menu">
+      <li class="has-sub">
+        <button class="top-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-parcours">Parcours<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="sub" id="sub-parcours">
+          <li><a href="/parcours/">Comparer<small>Les deux parcours côte à côte</small></a></li>
+          <li><a href="/parcours/adoption/">Adoption<small>Des usages individuels aux pratiques d'équipe</small></a></li>
+          <li><a href="/parcours/ai-sdlc/">AI SDLC<small>Spécifier et livrer avec des agents IA</small></a></li>
+        </ul>
+      </li>
+      <li><a class="top-link" href="/diagnostic/">Diagnostic</a></li>
+      <li><a class="top-link" href="/simulateur-opco">Simulateur OPCO</a></li>
+    </ul>
+    <a class="top-cta" href="/#rdv">Cadrer mon besoin</a>
+  </nav>
+</header>
+
+<main class="wrap legal">
+  <h1>Cette page n'existe pas</h1>
+  <p class="lead">Elle a peut-être été déplacée. Voici où aller ensuite.</p>
+  <ul>
+    <li><a href="/">Accueil</a></li>
+    <li><a href="/parcours/">Comparer les parcours</a></li>
+    <li><a href="/diagnostic/">Faire le diagnostic express</a></li>
+    <li><a href="/simulateur-opco">Simuler mon financement OPCO</a></li>
+    <li><a href="/#rdv">Cadrer mon besoin</a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/assets/logo-kairn-academy-blanc-640.webp" alt="kairn.academy, accueil" width="640" height="94"></a>
+    <nav aria-label="Pied de page">
+      <ul>
+        <li><a href="/parcours/adoption/">Parcours Adoption</a></li>
+        <li><a href="/parcours/ai-sdlc/">Parcours AI SDLC</a></li>
+        <li><a href="/diagnostic/">Diagnostic</a></li>
+        <li><a href="/simulateur-opco">Simulateur OPCO</a></li>
+        <li><a href="/#rdv">Échanger avec nous</a></li>
+        <li><a href="https://www.linkedin.com/company/kairn-academy" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="/mentions-legales">Mentions légales</a></li>
+        <li><a href="/confidentialite">Confidentialité</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/formations.js?v=20261128"></script>
+</body>
+</html>

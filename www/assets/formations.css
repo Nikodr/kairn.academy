@@ -15,7 +15,7 @@
   --orange-ink: #B4432C;
   --orange-wash: #FDEDE8;
   --bone: #F5EFF4;
-  --font: 'Gabarito', system-ui, sans-serif;
+  --font: 'Gabarito', 'Gabarito Secours', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --gutter: clamp(16px, 3.6vw, 56px);
   --max: 1280px;
@@ -476,6 +476,7 @@ footer nav a:hover { color: var(--bone); }
 footer .logo img { height: 28px; }
 @media (max-width: 1080px) { .top .logo img { height: 28px; } }
 @media (max-width: 420px) { .top .logo img { height: 22px; } }
+@media (max-width: 359px) { .top { gap: 8px; } .top .logo img { height: 17px; } .top-cta { font-size: 12.5px; padding-left: 10px; padding-right: 10px; } }
 
 /* Mention sous le bouton d'envoi du formulaire de contact */
 .booking-legal { margin: 12px 0 0; font-size: 13px; line-height: 1.45; color: var(--plum-600); }

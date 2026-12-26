@@ -20,7 +20,7 @@
   --error: #B42318;
   --error-wash: #FDF1EF;
   --bone: #F5EFF4;
-  --font: 'Gabarito', system-ui, sans-serif;
+  --font: 'Gabarito', 'Gabarito Secours', system-ui, sans-serif;
   --gutter: clamp(16px, 3.6vw, 56px);
   --col: 720px;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -269,3 +269,4 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 footer .logo img { height: 28px; }
 @media (max-width: 1080px) { .top .logo img { height: 28px; } }
 @media (max-width: 420px) { .top .logo img { height: 22px; } }
+@media (max-width: 359px) { .top { gap: 8px; } .top .logo img { height: 17px; } .top-cta { font-size: 12.5px; padding-left: 10px; padding-right: 10px; } }

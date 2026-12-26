@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formations IA produit et tech : comparer les parcours · kairn</title>
-<meta name="description" content="Deux parcours en intra, Adoption et AI SDLC : formation et Kickstart sur vos projets.">
+<meta name="description" content="Comparez Adoption et AI SDLC : prérequis, contenu et livrables. 4 jours en intra, formation et Kickstart sur vos projets réels. 7 500 € HT par équipe.">
 <link rel="canonical" href="https://kairn.academy/parcours/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="kairn.academy">
 <meta property="og:title" content="Formations IA produit et tech : comparer les parcours · kairn">
-<meta property="og:description" content="Deux parcours en intra, Adoption et AI SDLC : formation et Kickstart sur vos projets.">
+<meta property="og:description" content="Comparez Adoption et AI SDLC : prérequis, contenu et livrables. 4 jours en intra, formation et Kickstart sur vos projets réels. 7 500 € HT par équipe.">
 <meta property="og:url" content="https://kairn.academy/parcours/">
 <meta property="og:image" content="https://kairn.academy/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,10 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/formations.css?v=20261226">
+<link rel="preload" href="/assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/gabarito.css?v=20261226b">
+<link rel="stylesheet" href="/assets/formations.css?v=20261226b">
 <style>/* En-tête fixe : toujours visible au défilement */
 html { scroll-padding-top: 88px; }
 header.top { position: sticky; top: 0; z-index: 60; }
@@ -31,7 +30,7 @@ html { overflow-x: clip; }
 </head>
 <body>
 <header class="wrap top">
-  <a class="logo" href="/"><img src="/assets/logo-kairn-academy.webp" alt="kairn.academy, accueil" width="2000" height="348"></a>
+  <a class="logo" href="/"><img src="/assets/logo-kairn-academy-640.webp" alt="kairn.academy, accueil" width="640" height="111"></a>
   <nav class="top-nav" aria-label="Navigation principale">
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <ul class="nav-links" id="menu">
@@ -201,7 +200,8 @@ html { overflow-x: clip; }
         <div class="field"><label for="equipe">Équipe concernée <span class="opt">(facultatif)</span></label><input id="equipe" name="equipe" placeholder="Ex. : Produit, Dev…" autocomplete="off"></div>
         <div class="field"><label for="entreprise">Entreprise <span class="opt">(facultatif)</span></label><input id="entreprise" name="entreprise" autocomplete="organization"></div>
         <div class="field"><label for="contexte">Commentaires</label><textarea id="contexte" name="contexte" maxlength="500" placeholder="Je souhaite en savoir plus sur les parcours pour mon équipe"></textarea></div>
-        <button class="btn btn-primary" type="submit">Envoyer ma demande
+        <noscript><p class="micro">Ce formulaire a besoin de JavaScript. Écrivez-nous à <a href="mailto:nicolas@kairn.academy">nicolas@kairn.academy</a>.</p></noscript>
+        <button class="btn btn-primary" type="submit" disabled>Envoyer ma demande
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <p class="booking-legal">Vos informations servent uniquement à vous recontacter. <a href="/confidentialite">Politique de confidentialité</a>.</p>
@@ -217,7 +217,7 @@ html { overflow-x: clip; }
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="/"><img src="/assets/logo-kairn-academy-blanc.webp" alt="kairn.academy, accueil" width="2000" height="293"></a>
+    <a class="logo" href="/"><img src="/assets/logo-kairn-academy-blanc-640.webp" alt="kairn.academy, accueil" width="640" height="94"></a>
     <nav aria-label="Pied de page">
       <ul>
         <li><a href="/parcours/adoption/">Parcours Adoption</a></li>
@@ -233,6 +233,6 @@ html { overflow-x: clip; }
   </div>
 </footer>
 <script src="/assets/formations.js?v=20261128"></script>
-<script src="/assets/contact.js"></script>
+<script src="/assets/contact.js?v=20261226b"></script>
 </body>
 </html>

@@ -50,4 +50,7 @@
   }
 
   window.kairnContact = { envoyer, TEXTE_MAX };
+
+  // Le bouton est désactivé dans le HTML : sans ce script, la demande serait perdue.
+  document.querySelectorAll('form.booking button[type="submit"]').forEach((b) => { b.disabled = false; });
 })();
