@@ -335,7 +335,7 @@ export default {
         url: 'https://kairn.academy/parcours/ai-sdlc/', lien: 'Voir le parcours AI SDLC',
       },
     ],
-    pdf_offre_format: '4 jours en intra (formation, Kickstart) et 3 mois offerts à l’académie, notre communauté, qui ouvre le 1er janvier 2027.',
+    pdf_offre_format: '4 jours en intra (formation, Kickstart). Académie en préparation : 3 mois offerts dès l’ouverture.',
     pdf_offre_repere: 'Pour votre profil',
     // Parcours repéré selon le profil ; un profil absent de cette table est orienté vers un échange.
     pdf_orientation: {

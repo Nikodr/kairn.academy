@@ -3,7 +3,7 @@
 // avec contrôle d'intégrité. Le PDF ne contient aucune donnée personnelle : ni email, ni titre.
 
 import config from './config.js';
-import contenu from './contenu.js?v=20261128';
+import contenu from './contenu.js?v=20261226';
 import { ORDRE_MATURITE, lireReponses, calculerResultat, remplir, comparerPerception, compterNsp } from './calcul.js';
 import exemples from './exemples.js';
 import { expliquerEcart } from './ecart.js';
