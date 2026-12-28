@@ -91,3 +91,11 @@ h2 { break-after: avoid; }
 .foot { margin-top: 10px; padding-top: 8px; }
 .modules td { padding-top: 4px; padding-bottom: 4px; }
 .modules { font-size: 8.5pt; line-height: 1.32; }
+
+/* Programme découpé par demi-journée */
+.modules.by-half td:first-child { width: 27mm; }
+.modules.by-half td:nth-child(2) { width: 92mm; }
+.keep { break-before: page; }
+.facts .wide { grid-column: 1 / -1; }
+.facts div.wide { border-bottom: 0; }
+.facts div:nth-last-child(2) { border-bottom: 1px solid var(--plum-200); }

@@ -634,3 +634,47 @@ footer .logo img { height: 28px; }
   .cmp-head { align-items: flex-start; gap: 14px; }
   .cmp-icon { width: 52px; height: 52px; border-radius: 13px; }
 }
+
+/* ── Pages formations seules ─────────── */
+.mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 5vh, 48px); }
+.mods .module { box-shadow: 0 0 0 1px var(--line) inset; }
+.spec { margin: clamp(28px, 4vh, 40px) 0 0; border-top: 1px solid var(--plum-200); }
+.spec > div { display: grid; grid-template-columns: minmax(140px, .3fr) minmax(0, 1fr); gap: 6px 32px; padding: 18px 0; border-bottom: 1px solid var(--plum-200); }
+.spec dt { font-size: 17px; font-weight: 700; color: var(--plum); }
+.spec dd { margin: 0; max-width: 44em; font-size: 17px; line-height: 1.55; color: var(--plum-800); }
+.spec dd ul { margin: 0; padding-left: 18px; }
+.spec dd li + li { margin-top: 4px; }
+.spec dd li::marker { color: var(--orange-ink); }
+.spec dd a { font-weight: 600; color: var(--plum); }
+.spec-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin: 20px 0 0; font-size: 15px; color: var(--plum-600); }
+.spec-foot .text-link { padding: 10px 0; font-size: 17px; }
+.onward { margin-top: 32px; padding: clamp(24px, 3vw, 36px); border-radius: 22px; background: var(--white); }
+.onward h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; }
+.onward p { margin: 14px 0 0; max-width: 46em; font-size: 17px; line-height: 1.55; color: var(--plum-800); }
+.onward p strong { color: var(--plum); }
+.onward .btn { margin-top: 22px; }
+.guides.guides-1 { grid-template-columns: minmax(0, 820px); }
+.quotes.quotes-1 { grid-template-columns: minmax(0, 820px); }
+.course-group + .course-group { margin-top: clamp(56px, 8vh, 88px); }
+.course-intro p { margin: 14px 0 0; max-width: 40em; font-size: clamp(18px, 1.45vw, 20px); line-height: 1.5; color: var(--plum-600); }
+.courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.course { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 2.8vw, 36px); border-radius: 22px; background: var(--white); transition: box-shadow .2s; }
+.course:hover { box-shadow: 0 0 0 2px var(--plum) inset; }
+.course h3 { font-size: clamp(24px, 2.2vw, 31px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.course h3 a { text-decoration: none; }
+.course h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.course > p { margin: 10px 0 0; font-size: 17px; line-height: 1.5; color: var(--plum-600); }
+.course ul { list-style: none; margin: 20px 0 24px; padding: 0; border-top: 1px solid var(--line); }
+.course li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+.course .course-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: auto; font-size: 16px; color: var(--plum-800); }
+.course-price b { font-size: clamp(26px, 2.4vw, 34px); font-weight: 800; letter-spacing: -0.03em; color: var(--plum); }
+.stage .stage-link { margin-top: 18px; }
+@media (max-width: 860px) {
+  .mods, .courses { grid-template-columns: 1fr; }
+  .onward .btn { width: 100%; }
+}
+@media (max-width: 560px) { .spec > div { grid-template-columns: 1fr; } }
+.plan-half li { flex: 1 1 0; }
+.price-issuer a { font-weight: 600; color: var(--plum); }
+.clients .score { flex-wrap: wrap; max-width: 46em; }
+.clients .score span { flex: 0 1 auto; }

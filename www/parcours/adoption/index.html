@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formation à l'adoption de l'IA en équipe · kairn.academy</title>
+<title>Parcours Adoption de l'IA : formation et coaching · kairn</title>
 <meta name="description" content="Passez des usages individuels aux pratiques d'équipe : 4 jours en intra sur vos projets réels, côté produit ou développeurs. 7 500 € HT par équipe.">
 <link rel="canonical" href="https://kairn.academy/parcours/adoption/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="kairn.academy">
-<meta property="og:title" content="Formation à l'adoption de l'IA en équipe · kairn.academy">
+<meta property="og:title" content="Parcours Adoption de l'IA : formation et coaching · kairn">
 <meta property="og:description" content="Passez des usages individuels aux pratiques d'équipe : 4 jours en intra sur vos projets réels, côté produit ou développeurs. 7 500 € HT par équipe.">
 <meta property="og:url" content="https://kairn.academy/parcours/adoption/">
 <meta property="og:image" content="https://kairn.academy/assets/og-image.png">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/gabarito.css?v=20261226b">
-<link rel="stylesheet" href="/assets/formations.css?v=20261226b">
+<link rel="stylesheet" href="/assets/formations.css?v=20261228">
 <style>/* En-tête fixe : toujours visible au défilement */
 html { scroll-padding-top: 88px; }
 header.top { position: sticky; top: 0; z-index: 60; }
@@ -42,6 +42,16 @@ html { overflow-x: clip; }
           <li><a href="/parcours/ai-sdlc/">AI SDLC<small>Spécifier et livrer avec des agents IA</small></a></li>
         </ul>
       </li>
+      <li class="has-sub">
+        <button class="top-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">Formations<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <ul class="sub" id="sub-formations">
+          <li><a href="/formations/">Toutes les formations<small>1 ou 2 jours, sans le Kickstart</small></a></li>
+          <li><a href="/formations/ia-product-managers-designers/">AI Adoption, PM et designers<small>1 jour : contexte partagé, skills, garde-fous</small></a></li>
+          <li><a href="/formations/ia-developpeurs/">AI Adoption, développeurs<small>1 jour : agent de code, contexte, skills</small></a></li>
+          <li><a href="/formations/ai-sdlc-product-managers-designers/">AI SDLC, PM et designers<small>2 jours : Claude Code, intent, spec, prototype</small></a></li>
+          <li><a href="/formations/ai-sdlc-developpeurs/">AI SDLC, développeurs<small>1 jour : spec, plan, code, orchestration</small></a></li>
+        </ul>
+      </li>
       <li><a class="top-link" href="/diagnostic/">Diagnostic</a></li>
       <li><a class="top-link" href="/simulateur-opco">Simulateur OPCO</a></li>
     </ul>
@@ -55,7 +65,7 @@ html { overflow-x: clip; }
     <ol class="crumbs" aria-label="Fil d'Ariane"><li><a href="/parcours/">Parcours</a></li><li aria-current="page">Adoption</li></ol>
     <div class="hero-body hero-path">
       <div>
-        <h1 id="titre" class="h1-path">Formation Adoption&nbsp;: l'IA dans les pratiques de votre équipe</h1>
+        <h1 id="titre" class="h1-path">Parcours Adoption&nbsp;: l'IA dans les pratiques de votre équipe</h1>
         <p class="lead path-promise">Des usages individuels aux pratiques d'équipe.</p>
         <ul class="path-facts">
           <li><b>4 jours</b> sur vos projets réels</li>
@@ -71,8 +81,8 @@ html { overflow-x: clip; }
         </div>
       </div>
       <ol class="path-summary" aria-label="Les trois étapes du parcours">
-        <li><b>Formation</b><span>1,5&nbsp;j pour le produit, 1&nbsp;j pour les développeurs</span></li>
-        <li><b>Kickstart</b><span>2,5&nbsp;j pour le produit, 3&nbsp;j pour les développeurs, sur vos projets</span></li>
+        <li><b>Formation</b><span>1&nbsp;j, pour le produit comme pour les développeurs</span></li>
+        <li><b>Kickstart</b><span>3&nbsp;j sur vos projets</span></li>
         <li><b>Académie</b><span>En préparation : 3 mois offerts dès l'ouverture</span></li>
       </ol>
     </div>
@@ -114,7 +124,7 @@ html { overflow-x: clip; }
   <section class="block" aria-labelledby="deroule" data-publics>
     <div class="wrap">
       <h2 class="h2" id="deroule">La formation, puis le Kickstart sur vos projets</h2>
-      <p class="intro">Choisissez votre public : la répartition des 4 jours et les livrables changent.</p>
+      <p class="intro">Choisissez votre public : les contenus et les livrables changent.</p>
       <nav class="publics-nav" aria-label="Choisir le public">
         <a href="#produit">Produit <span>PM et designers</span></a>
         <a href="#developpeurs">Développeurs <span>Équipes de développement</span></a>
@@ -124,12 +134,13 @@ html { overflow-x: clip; }
           <h3 class="public-title">Produit : PM et designers</h3>
           <div class="stage">
             <p class="stage-num">Étape 1</p>
-            <h4>Formation · 1,5&nbsp;jour</h4>
+            <h4>Formation · 1&nbsp;jour</h4>
             <p>La formation donne à vos PM et designers une base commune avant le Kickstart. Les exercices partent de vos projets réels, et nous cadrons son contenu avec vous.</p>
+            <p class="stage-link"><a class="text-link" href="/formations/ia-product-managers-designers/">Voir le programme de la formation</a></p>
           </div>
           <div class="stage is-kick">
             <p class="stage-num">Étape 2</p>
-            <h4>Kickstart · 2,5&nbsp;jours sur vos projets</h4>
+            <h4>Kickstart · 3&nbsp;jours sur vos projets</h4>
             <p>Votre équipe fait, nous la coachons : elle met en commun son contexte et construit un skill sur une tâche qu'elle a réellement à faire.</p>
             <p class="keeps"><span>L'équipe repart avec</span>Un contexte partagé et un skill appliqué à une tâche réelle.</p>
           </div>
@@ -140,6 +151,7 @@ html { overflow-x: clip; }
             <p class="stage-num">Étape 1</p>
             <h4>Formation · 1&nbsp;jour</h4>
             <p>La formation donne à vos développeurs une base commune avant le Kickstart. Les exercices partent de vos projets réels, et nous cadrons son contenu avec vous.</p>
+            <p class="stage-link"><a class="text-link" href="/formations/ia-developpeurs/">Voir le programme de la formation</a></p>
           </div>
           <div class="stage is-kick">
             <p class="stage-num">Étape 2</p>
@@ -236,7 +248,7 @@ html { overflow-x: clip; }
         <li><span class="lg" role="img" aria-label="Sofia" style="--src:url(/assets/logos/sofia.png);width:46px"></span></li>
         <li><span class="lg" role="img" aria-label="Edifice" style="--src:url(/assets/logos/edifice.png);width:110px"></span></li>
       </ul>
-      <p class="score"><b>8,8/10</b> de satisfaction moyenne · évaluations à chaud 2026</p>
+      <p class="score"><b>8,7/10</b> <span>de satisfaction moyenne, 38 répondants. Moyenne de toutes les notes de 0 à 10 reçues à chaud, de juillet à décembre 2026.</span></p>
     </div>
   </section>
 
@@ -254,6 +266,10 @@ html { overflow-x: clip; }
         <li><strong>Démarrage sous un mois</strong>À compter de l'échange de cadrage.</li>
         <li><strong>Partout en France</strong>En présentiel, les frais de déplacement s'ajoutent au forfait.</li>
       </ul>
+      <dl class="spec">
+        <div><dt>Évaluation</dt><dd><ul><li>Avant : questionnaire de positionnement.</li><li>Pendant : les livrables de la formation et du Kickstart sont relus au regard des objectifs.</li><li>À la fin : évaluation de satisfaction à chaud et attestation de fin de formation.</li></ul></dd></div>
+        <div><dt>Accessibilité</dt><dd>Le parcours est accessible aux personnes en situation de handicap. Écrivez à notre référent handicap avant la session pour adapter les modalités : <a href="mailto:nicolas@thegreencompagnon.com">nicolas@thegreencompagnon.com</a>.</dd></div>
+      </dl>
       <div class="intro-peer">
         <p>Parlez à une équipe que nous avons formée.<span>On organise l'échange avant tout engagement de votre part.</span></p>
         <a class="btn btn-ghost btn-sm" href="#rdv" data-prefill="J'aimerais être mis en relation avec une équipe que vous avez formée.">Demander une mise en relation</a>
@@ -266,7 +282,8 @@ html { overflow-x: clip; }
     <div class="wrap faq">
       <h2 class="h2" id="fq">Questions fréquentes</h2>
       <div class="faq-list">
-        <details><summary>Comment se déroule le parcours ?</summary><p>En intra, sur 4 jours : une formation, puis un Kickstart sur vos projets réels. La répartition dépend du public : 1 + 3 jours pour les développeurs, 1,5 + 2,5 jours pour le produit.</p></details>
+        <details><summary>Comment se déroule le parcours ?</summary><p>En intra, sur 4 jours : une formation, puis un Kickstart sur vos projets réels. 1 jour de formation et 3 jours de Kickstart, pour le produit comme pour les développeurs.</p></details>
+        <details><summary>Peut-on prendre la formation seule ?</summary><p>Oui, nos <a href="/formations/">formations</a> se prennent sans le Kickstart. Si vous le signez dans les 3 mois qui suivent, vous payez le complément jusqu'à 7&nbsp;500&nbsp;€&nbsp;HT.</p></details>
         <details><summary>Qu'est-ce que le Kickstart ?</summary><p>Du coaching sur vos projets réels : votre équipe applique elle-même la méthode, et nous l'accompagnons en mentors pour la mettre sur les bons rails.</p></details>
         <details><summary>Qu'est-ce que l'académie ?</summary><p>Une communauté pour ancrer les pratiques dans le temps et apprendre des autres. L'académie est en préparation. Votre équipe sera invitée à la tester, puis profitera de 3 mois d'accès offerts à compter de l'ouverture.</p></details>
         <details><summary>Faut-il enchaîner avec le parcours AI SDLC ?</summary><p>Non. Vous entrez par l'un ou l'autre ; les enchaîner reste facultatif.</p></details>
@@ -330,6 +347,7 @@ html { overflow-x: clip; }
       <ul>
         <li><a href="/parcours/adoption/" aria-current="page">Parcours Adoption</a></li>
         <li><a href="/parcours/ai-sdlc/">Parcours AI SDLC</a></li>
+        <li><a href="/formations/">Formations</a></li>
         <li><a href="/diagnostic/">Diagnostic</a></li>
         <li><a href="/simulateur-opco">Simulateur OPCO</a></li>
         <li><a href="#rdv">Échanger avec nous</a></li>

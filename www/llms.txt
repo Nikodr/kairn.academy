@@ -2,11 +2,11 @@
 
 > Organisme de formation et de conseil qui accompagne les équipes produit et tech (PM, designers, développeurs) dans l'usage de l'IA, sur leurs projets réels. Porté par un CPO (Nicolas Drouet) et un CTO (Aurélien Binder-Meunier).
 
-kairn.academy propose deux parcours, choisis selon la maturité de l'équipe : Adoption (des usages individuels aux pratiques d'équipe) et AI SDLC (AI Software Development Lifecycle : spécifier et livrer avec des agents IA). Chaque parcours est un point d'entrée ; les enchaîner reste facultatif.
+kairn.academy propose quatre formations de 1 ou 2 jours et deux parcours de 4 jours. Les parcours sont choisis selon la maturité de l'équipe : Adoption (des usages individuels aux pratiques d'équipe) et AI SDLC (AI Software Development Lifecycle : spécifier et livrer avec des agents IA). Chaque parcours est un point d'entrée ; les enchaîner reste facultatif.
 
 Chaque parcours se déroule en intra sur 4 jours, une formation puis un Kickstart sur les projets réels de l'équipe (du coaching et du mentorat sur un projet réel : l'équipe applique elle-même la méthode) :
 
-- Produit (PM et designers) : 1,5 jour de formation et 2,5 jours de Kickstart.
+- Produit (PM et designers) : 1 jour de formation et 3 jours de Kickstart en Adoption, 2 jours de formation et 2 jours de Kickstart en AI SDLC.
 - Développeurs : 1 jour de formation et 3 jours de Kickstart.
 
 Prix : 7 500 € HT par équipe et par parcours, hors frais de déplacement. Remise de 15 % pour les entreprises à impact.
@@ -15,12 +15,22 @@ Académie : une communauté pour ancrer les pratiques dans le temps et apprendre
 
 Marché : France, B2B, équipes produit et tech.
 
+## Formations seules
+
+Les formations se prennent aussi sans le Kickstart, en intra, jusqu'à 12 participants, hors frais de déplacement. Elles sont dispensées par The Green Compagnon, organisme certifié Qualiopi au titre des actions de formation. Si le Kickstart est signé dans les 3 mois qui suivent, le client paie le complément jusqu'à 7 500 € HT.
+
+- [AI Adoption pour PM et designers](https://kairn.academy/formations/ia-product-managers-designers/): 1 jour, 3 000 € HT par équipe. Contexte produit partagé, skills d'équipe, garde-fous.
+- [AI Adoption pour développeurs](https://kairn.academy/formations/ia-developpeurs/): 1 jour, 3 000 € HT par équipe. AGENTS.md, pilotage d'un agent de code, skills, MCP, garde-fous.
+- [AI SDLC pour PM et designers](https://kairn.academy/formations/ai-sdlc-product-managers-designers/): 2 jours, 5 000 € HT par équipe. Claude Code, intent.md, spec-driven development, prototypage.
+- [AI SDLC pour développeurs](https://kairn.academy/formations/ai-sdlc-developpeurs/): 1 jour, 3 000 € HT par équipe. Spec-driven development, orchestration d'agents, revue de code.
+
 ## Pages
 
 - [Accueil](https://kairn.academy/): le constat, la méthode (cibler, entraîner, ancrer), les témoignages et l'équipe fondatrice.
 - [Les parcours](https://kairn.academy/parcours/): comparer et choisir entre Adoption et AI SDLC.
 - [Parcours Adoption](https://kairn.academy/parcours/adoption/): pour les équipes où l'usage de l'IA reste individuel et inégal.
 - [Parcours AI SDLC](https://kairn.academy/parcours/ai-sdlc/): pour les équipes qui ont déjà des pratiques partagées ; prérequis détaillés sur la page.
+- [Les formations](https://kairn.academy/formations/): les quatre formations, et la différence avec un parcours.
 - [Diagnostic express](https://kairn.academy/diagnostic/): 6 questions pour situer l'équipe sur 4 axes, gratuit.
 - [Simulateur OPCO](https://kairn.academy/simulateur-opco): estimation indicative de la prise en charge à partir d'un devis de formation.
 - [Cadrer votre besoin](https://kairn.academy/#rdv): formulaire de contact.
